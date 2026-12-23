@@ -1,0 +1,31 @@
+{
+  "name": "DDA RWA LIG Narela",
+  "short_name": "DDA RWA LIG",
+  "description": "Community website of the Residents' Welfare Association, DDA LIG Flats, Pocket-4, Sector G7/G8, Narela, Delhi 110040.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f4eb",
+  "theme_color": "#0d3c46",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

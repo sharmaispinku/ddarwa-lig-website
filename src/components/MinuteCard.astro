@@ -1,0 +1,352 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import T from './T.astro';
+import {
+  dayOfMonth,
+  formatDate,
+  isoDate,
+  monthShort,
+  yearOf,
+} from '../lib/format';
+import { url } from '../lib/url';
+
+interface Props {
+  minute: CollectionEntry<'minutes'>;
+}
+
+const { minute } = Astro.props;
+const { data } = minute;
+const agendaHref = data.agendaPdf ? url(data.agendaPdf) : null;
+const minutesHref = data.minutesPdf ? url(data.minutesPdf) : null;
+const typeHi = data.meetingTypeHi ?? data.meetingType;
+---
+
+<article class="minute-card" data-minute-card>
+  <time class="minute-card__date" datetime={isoDate(data.date)}>
+    <span class="minute-card__day">{dayOfMonth(data.date)}</span>
+    <span class="minute-card__month">{monthShort(data.date)}</span>
+    <span class="minute-card__year">{yearOf(data.date)}</span>
+  </time>
+
+  <div class="minute-card__body">
+    <div class="minute-card__badges">
+      <span class="badge badge--meeting">
+        <Icon name="calendar" size={13} />
+        <span class="lang-en" lang="en">{data.meetingType}</span>
+        <span class="lang-hi" lang="hi">{typeHi}</span>
+      </span>
+      {
+        data.sample ? (
+          <span class="badge badge--sample"><T en="Sample minutes" hi="नमूना विवरण" /></span>
+        ) : data.status === 'approved' ? (
+          <span class="badge badge--success"><T en="Approved" hi="स्वीकृत" /></span>
+        ) : (
+          <span class="badge badge--works"><T en="Draft" hi="मसौदा" /></span>
+        )
+      }
+    </div>
+
+    <h3 class="minute-card__title">
+      <span class="lang-en" lang="en">{data.title}</span>
+      <span class="lang-hi" lang="hi">{data.titleHi ?? data.title}</span>
+    </h3>
+
+    <p class="minute-card__summary">
+      <span class="lang-en" lang="en">{data.summary}</span>
+      <span class="lang-hi" lang="hi">{data.summaryHi ?? data.summary}</span>
+    </p>
+
+    <p class="minute-card__attendance">
+      <Icon name="users" size={16} />
+      <span>
+        <span class="minute-card__attendance-label"><T en="Attendance:" hi="उपस्थिति:" /></span>
+        <span class="lang-en" lang="en">{data.attendanceSummary}</span>
+        <span class="lang-hi" lang="hi">{data.attendanceSummaryHi ?? data.attendanceSummary}</span>
+      </span>
+    </p>
+  </div>
+
+  <div class="minute-card__docs">
+    <p class="minute-card__docs-label"><T en="Meeting documents" hi="बैठक के दस्तावेज़" /></p>
+    <div class="minute-card__docs-list">
+      {
+        agendaHref && (
+          <a class="doc-link" href={agendaHref} download aria-label={`Download agenda PDF: ${data.title}`}>
+            <span class="doc-link__icon"><Icon name="file-text" size={18} /></span>
+            <span class="doc-link__text">
+              <span class="lang-en" lang="en">Agenda</span>
+              <span class="lang-hi" lang="hi">एजेंडा</span>
+              <small>PDF</small>
+            </span>
+            <Icon name="download" size={17} />
+          </a>
+        )
+      }
+      {
+        minutesHref && (
+          <a class="doc-link" href={minutesHref} download aria-label={`Download minutes PDF: ${data.title}`}>
+            <span class="doc-link__icon"><Icon name="file-text" size={18} /></span>
+            <span class="doc-link__text">
+              <span class="lang-en" lang="en">Minutes</span>
+              <span class="lang-hi" lang="hi">कार्यवृत्त</span>
+              <small>PDF</small>
+            </span>
+            <Icon name="download" size={17} />
+          </a>
+        )
+      }
+    </div>
+    <p class="minute-card__full-date">
+      <span class="lang-en" lang="en">{formatDate(data.date, 'en')}</span>
+      <span class="lang-hi" lang="hi">{formatDate(data.date, 'hi')}</span>
+    </p>
+  </div>
+</article>
+
+<style>
+  .minute-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(12.5rem, 15rem);
+    gap: clamp(1rem, 2.5vw, 2rem);
+    align-items: start;
+    padding: clamp(1.15rem, 2.6vw, 1.6rem);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: var(--shadow-sm);
+    transition:
+      box-shadow 0.25s var(--ease),
+      border-color 0.25s ease,
+      transform 0.25s var(--ease);
+  }
+
+  .minute-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-md);
+  }
+
+  .minute-card__date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 4.35rem;
+    padding: 0.65rem 0.4rem;
+    border-radius: 16px;
+    background: var(--teal-50);
+    border: 1px solid #cfe5e2;
+    color: var(--teal-800);
+    line-height: 1;
+  }
+
+  .minute-card__day {
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .minute-card__month {
+    margin-top: 0.22rem;
+    font-size: 0.7rem;
+    font-weight: 760;
+    letter-spacing: 0.1em;
+    color: var(--accent-strong);
+  }
+
+  .minute-card__year {
+    margin-top: 0.25rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .minute-card__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .minute-card__title {
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+    line-height: 1.38;
+  }
+
+  .minute-card__summary {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.62;
+  }
+
+  .minute-card__attendance {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    margin-top: 0.8rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  .minute-card__attendance :global(svg) {
+    margin-top: 0.15rem;
+    color: var(--teal-600);
+  }
+
+  .minute-card__attendance-label {
+    font-weight: 700;
+    color: var(--teal-900);
+  }
+
+  .minute-card__docs {
+    padding: 0.9rem;
+    border-radius: 16px;
+    background: rgba(237, 247, 245, 0.65);
+    border: 1px solid #d5e8e5;
+  }
+
+  .minute-card__docs-label {
+    margin-bottom: 0.55rem;
+    font-size: 0.7rem;
+    font-weight: 760;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .minute-card__docs-list {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .doc-link {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.52rem 0.6rem;
+    border-radius: 12px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--teal-800);
+    text-decoration: none;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease,
+      transform 0.2s var(--ease);
+  }
+
+  .doc-link:hover {
+    background: #fff;
+    border-color: var(--teal-600);
+    transform: translateX(2px);
+  }
+
+  .doc-link__icon {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    flex: none;
+  }
+
+  .doc-link__text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.1rem 0.35rem;
+    min-width: 0;
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .doc-link__text small {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+
+  .doc-link > :global(svg) {
+    margin-left: auto;
+    color: var(--teal-600);
+    flex: none;
+  }
+
+  .minute-card__full-date {
+    margin-top: 0.55rem;
+    font-size: 0.76rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  @media (max-width: 800px) {
+    .minute-card {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .minute-card__docs {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.9rem;
+    }
+
+    .minute-card__docs-label {
+      flex-basis: 100%;
+      margin-bottom: 0;
+    }
+
+    .minute-card__docs-list {
+      flex: 1 1 16rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .minute-card__full-date {
+      margin-top: 0;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .minute-card {
+      grid-template-columns: 1fr;
+    }
+
+    .minute-card__date {
+      flex-direction: row;
+      gap: 0.45rem;
+      width: auto;
+      justify-content: flex-start;
+      padding: 0.4rem 0.75rem;
+    }
+
+    .minute-card__day {
+      font-size: 1.05rem;
+    }
+
+    .minute-card__month,
+    .minute-card__year {
+      margin-top: 0;
+    }
+
+    .minute-card__docs {
+      display: block;
+    }
+
+    .minute-card__docs-list {
+      grid-template-columns: 1fr;
+    }
+
+    .minute-card__full-date {
+      margin-top: 0.55rem;
+      text-align: left;
+    }
+  }
+</style>

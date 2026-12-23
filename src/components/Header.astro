@@ -1,0 +1,767 @@
+---
+import Icon from './Icon.astro';
+import T from './T.astro';
+import { url } from '../lib/url';
+
+const pathname = Astro.url.pathname;
+const homeHref = url('/');
+const isHome =
+  pathname === homeHref || pathname === homeHref.replace(/\/$/, '') || pathname === '/';
+
+const isUnder = (path: string): boolean => {
+  const href = url(path);
+  return pathname === href || pathname.startsWith(href);
+};
+
+const mainNav = [
+  { key: 'home', href: homeHref, en: 'Home', hi: 'मुख्य पृष्ठ', active: isHome },
+  { key: 'notices', href: url('notices/'), en: 'Notices', hi: 'सूचनाएँ', active: isUnder('notices/') },
+  { key: 'minutes', href: url('minutes/'), en: 'Minutes', hi: 'बैठक विवरण', active: isUnder('minutes/') },
+  { key: 'residents', href: url('residents/'), en: 'Residents', hi: 'निवासी गाइड', active: isUnder('residents/') },
+  { key: 'gallery', href: url('gallery/'), en: 'Gallery', hi: 'गैलरी', active: isUnder('gallery/') },
+];
+
+const aboutLinks = [
+  { path: 'about/', href: url('about/'), en: 'About the RWA', hi: 'आरडब्ल्यूए के बारे में' },
+  { path: 'committee/', href: url('committee/'), en: 'Our committee', hi: 'हमारी कार्यकारिणी' },
+  { path: 'privacy/', href: url('privacy/'), en: 'Privacy policy', hi: 'गोपनीयता नीति' },
+];
+const aboutActive = aboutLinks.some((link) => isUnder(link.path));
+const contactHref = url('contact/');
+const contactActive = isUnder('contact/');
+const faqHref = url('faq/');
+const faqActive = isUnder('faq/');
+const searchHref = url('search/');
+const searchActive = isUnder('search/');
+const emergencyHref = url('residents/emergency-contacts/');
+---
+
+<div class="topbar">
+  <div class="container topbar__inner">
+    <p class="topbar__preview">
+      <span class="topbar__dot" aria-hidden="true"></span>
+      <span class="topbar__preview-full">
+        <span class="lang-en" lang="en">Preview build · Sample content awaiting RWA approval</span>
+        <span class="lang-hi" lang="hi">प्रीव्यू संस्करण · नमूना सामग्री, आरडब्ल्यूए अनुमोदन लंबित</span>
+      </span>
+      <span class="topbar__preview-short">
+        <span class="lang-en" lang="en">Preview · Sample content</span>
+        <span class="lang-hi" lang="hi">प्रीव्यू · नमूना सामग्री</span>
+      </span>
+    </p>
+    <div class="topbar__links">
+      <span class="topbar__loc">
+        <Icon name="map-pin" size={13} />
+        <span class="lang-en" lang="en">Narela, Delhi 110040</span>
+        <span class="lang-hi" lang="hi">नरेला, दिल्ली 110040</span>
+      </span>
+      <a class="topbar__emergency" href="tel:112">
+        <Icon name="phone" size={13} />
+        <span class="lang-en" lang="en">Emergency: 112</span>
+        <span class="lang-hi" lang="hi">आपातकाल: 112</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<header class="site-header" data-site-header>
+  <div class="container header__inner">
+    <a class="brand" href={homeHref} aria-label="DDA RWA LIG Narela — home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="42" height="42" role="presentation">
+          <rect width="48" height="48" rx="13" fill="#0d3c46"></rect>
+          <circle cx="36" cy="13" r="4.2" fill="#f09a2a"></circle>
+          <path d="M7 38V26.5c0-1.4 1.1-2.5 2.5-2.5h5c1.4 0 2.5 1.1 2.5 2.5V38" fill="#f8f4eb"></path>
+          <path d="M18 38V18.5c0-1.4 1.1-2.5 2.5-2.5h9c1.4 0 2.5 1.1 2.5 2.5V38" fill="#fffdf9"></path>
+          <path d="M33 38V29.5c0-1.4 1.1-2.5 2.5-2.5h3.5c1.1 0 2 .9 2 2V38" fill="#f8f4eb"></path>
+          <rect x="22.5" y="29" width="5" height="9" rx="2.5" fill="#f09a2a"></rect>
+          <rect x="10.5" y="28" width="3" height="4" rx="1" fill="#166a73"></rect>
+          <rect x="10.5" y="34" width="3" height="4" rx="1" fill="#166a73"></rect>
+          <rect x="35.5" y="31.5" width="3" height="6.5" rx="1" fill="#166a73"></rect>
+          <rect x="7" y="38" width="34" height="2" rx="1" fill="#f09a2a"></rect>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">DDA RWA <span class="brand__sub">LIG Narela</span></span>
+        <span class="brand__tag">
+          <span class="lang-en" lang="en">Pocket-4 · Sector G7/G8</span>
+          <span class="lang-hi" lang="hi">पॉकेट-4 · सेक्टर जी7/जी8</span>
+        </span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Primary navigation">
+      <ul class="nav__list">
+        {
+          mainNav.map((item) => (
+            <li>
+              <a
+                class:list={['nav__link', { 'is-active': item.active }]}
+                href={item.href}
+                aria-current={item.key === 'home' && item.active ? 'page' : undefined}
+              >
+                <span class="lang-en" lang="en">{item.en}</span>
+                <span class="lang-hi" lang="hi">{item.hi}</span>
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <details class="nav__dropdown" data-dropdown>
+            <summary class:list={['nav__link', 'nav__summary', { 'is-active': aboutActive }]}>
+              <span class="lang-en" lang="en">About</span>
+              <span class="lang-hi" lang="hi">परिचय</span>
+              <Icon name="chevron-down" size={15} />
+            </summary>
+            <div class="nav__menu">
+              {
+                aboutLinks.map((link) => (
+                  <a
+                    class="nav__menu-link"
+                    href={link.href}
+                    aria-current={pathname === link.href ? 'page' : undefined}
+                  >
+                    <span class="lang-en" lang="en">{link.en}</span>
+                    <span class="lang-hi" lang="hi">{link.hi}</span>
+                    <Icon name="chevron-right" size={15} />
+                  </a>
+                ))
+              }
+            </div>
+          </details>
+        </li>
+        <li>
+          <a
+            class:list={['nav__link', { 'is-active': contactActive }]}
+            href={contactHref}
+            aria-current={contactActive ? 'page' : undefined}
+          >
+            <span class="lang-en" lang="en">Contact</span>
+            <span class="lang-hi" lang="hi">संपर्क</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <a
+        class:list={['icon-btn', { 'is-active': searchActive }]}
+        href={searchHref}
+        aria-label="Search this website"
+        title="Search"
+      >
+        <Icon name="search" size={20} />
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language / भाषा">
+        <button
+          type="button"
+          class="lang-switch__btn"
+          data-lang-btn="hi"
+          lang="hi"
+          aria-pressed="false"
+          aria-label="हिंदी में देखें"
+        >
+          हिं
+        </button>
+        <button
+          type="button"
+          class="lang-switch__btn"
+          data-lang-btn="en"
+          lang="en"
+          aria-pressed="true"
+          aria-label="View in English"
+        >
+          EN
+        </button>
+      </div>
+      <button
+        class="menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+        data-menu-toggle
+      >
+        <Icon name="menu" size={22} class="menu-btn__open" />
+        <Icon name="x" size={22} class="menu-btn__close" />
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+    <nav class="container mobile-menu__inner" aria-label="Mobile navigation">
+      <ul class="mobile-menu__list">
+        {
+          mainNav.map((item) => (
+            <li>
+              <a
+                class:list={['mobile-menu__link', { 'is-active': item.active }]}
+                href={item.href}
+                aria-current={item.key === 'home' && item.active ? 'page' : undefined}
+              >
+                <span>
+                  <span class="lang-en" lang="en">{item.en}</span>
+                  <span class="lang-hi" lang="hi">{item.hi}</span>
+                </span>
+                <Icon name="chevron-right" size={18} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="mobile-menu__label">
+        <T en="About & help" hi="जानकारी व सहायता" />
+      </p>
+      <ul class="mobile-menu__list mobile-menu__list--compact">
+        {
+          aboutLinks.map((link) => (
+            <li>
+              <a class="mobile-menu__link mobile-menu__link--sm" href={link.href}>
+                <span>
+                  <span class="lang-en" lang="en">{link.en}</span>
+                  <span class="lang-hi" lang="hi">{link.hi}</span>
+                </span>
+                <Icon name="chevron-right" size={17} />
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a
+            class:list={['mobile-menu__link', 'mobile-menu__link--sm', { 'is-active': faqActive }]}
+            href={faqHref}
+          >
+            <span>
+              <span class="lang-en" lang="en">FAQs</span>
+              <span class="lang-hi" lang="hi">सामान्य प्रश्न</span>
+            </span>
+            <Icon name="chevron-right" size={17} />
+          </a>
+        </li>
+        <li>
+          <a
+            class:list={['mobile-menu__link', 'mobile-menu__link--sm', { 'is-active': searchActive }]}
+            href={searchHref}
+          >
+            <span>
+              <span class="lang-en" lang="en">Search this website</span>
+              <span class="lang-hi" lang="hi">वेबसाइट पर खोजें</span>
+            </span>
+            <Icon name="search" size={17} />
+          </a>
+        </li>
+      </ul>
+
+      <div class="mobile-menu__cta">
+        <a class="btn btn--accent" href="tel:112">
+          <Icon name="phone" size={18} />
+          <T en="Call 112 for emergencies" hi="आपातकाल में 112 पर कॉल करें" />
+        </a>
+        <a class="btn btn--outline" href={emergencyHref}>
+          <T en="All emergency contacts" hi="सभी आपातकालीन नंबर" />
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .topbar {
+    position: relative;
+    z-index: 110;
+    background: var(--teal-950);
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 0.76rem;
+    line-height: 1.4;
+  }
+
+  .topbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 36px;
+    padding-block: 0.38rem;
+  }
+
+  .topbar__preview {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    min-width: 0;
+  }
+
+  .topbar__dot {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(240, 154, 42, 0.22);
+  }
+
+  .topbar__preview-short {
+    display: none;
+  }
+
+  .topbar__links {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.1rem;
+    flex: none;
+  }
+
+  .topbar__loc {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: rgba(255, 255, 255, 0.68);
+  }
+
+  .topbar__emergency {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 700;
+    color: #ffd08a;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .topbar__emergency:hover {
+    color: #fff;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(248, 244, 235, 0.93);
+    border-bottom: 1px solid rgba(13, 60, 70, 0.09);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    transition:
+      box-shadow 0.25s ease,
+      background-color 0.25s ease;
+  }
+
+  .site-header.is-menu-open {
+    background: var(--cream);
+    box-shadow: var(--shadow-md);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 72px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.68rem;
+    flex: none;
+    text-decoration: none;
+    border-radius: 12px;
+  }
+
+  .brand__mark {
+    display: block;
+    width: 42px;
+    height: 42px;
+    flex: none;
+    filter: drop-shadow(0 6px 10px rgba(10, 48, 56, 0.18));
+  }
+
+  .brand__mark svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .brand__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .brand__name {
+    font-size: 1.08rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--teal-900);
+    white-space: nowrap;
+  }
+
+  .brand__sub {
+    font-weight: 600;
+    color: var(--teal-700);
+  }
+
+  .brand__tag {
+    margin-top: 0.22rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .nav__list {
+    display: flex;
+    align-items: center;
+    gap: 0.1rem;
+    list-style: none;
+    margin: 0;
+  }
+
+  .nav__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    padding: 0.5rem 0.72rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.93rem;
+    font-weight: 650;
+    line-height: 1.2;
+    color: var(--ink-soft);
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .nav__link:hover {
+    background: rgba(13, 60, 70, 0.06);
+    color: var(--teal-900);
+  }
+
+  .nav__link.is-active {
+    background: var(--teal-50);
+    color: var(--teal-900);
+  }
+
+  .nav__dropdown {
+    position: relative;
+  }
+
+  .nav__summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .nav__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .nav__summary :global(svg) {
+    transition: transform 0.2s var(--ease);
+  }
+
+  .nav__dropdown[open] .nav__summary :global(svg) {
+    transform: rotate(180deg);
+  }
+
+  .nav__menu {
+    position: absolute;
+    top: calc(100% + 0.7rem);
+    left: 50%;
+    z-index: 60;
+    display: grid;
+    gap: 0.15rem;
+    min-width: 252px;
+    padding: 0.5rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow-lg);
+    transform: translateX(-50%);
+    animation: fade 0.16s ease both;
+  }
+
+  .nav__menu::before {
+    content: '';
+    position: absolute;
+    top: -0.7rem;
+    left: 0;
+    right: 0;
+    height: 0.7rem;
+  }
+
+  .nav__menu-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.68rem 0.8rem;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-weight: 620;
+    color: var(--ink-soft);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .nav__menu-link :global(svg) {
+    color: var(--muted);
+  }
+
+  .nav__menu-link:hover {
+    background: var(--teal-50);
+    color: var(--teal-900);
+  }
+
+  .header__actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex: none;
+  }
+
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    color: var(--teal-800);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .icon-btn:hover,
+  .icon-btn.is-active {
+    background: var(--teal-50);
+    color: var(--teal-900);
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: var(--radius-pill);
+    background: rgba(13, 60, 70, 0.08);
+  }
+
+  .lang-switch__btn {
+    min-width: 2.15rem;
+    height: 1.95rem;
+    padding-inline: 0.5rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.76rem;
+    font-weight: 760;
+    line-height: 1;
+    color: var(--ink-soft);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .lang-switch__btn:hover {
+    color: var(--teal-900);
+  }
+
+  .lang-switch__btn[aria-pressed='true'] {
+    background: var(--teal-800);
+    color: #fff;
+    box-shadow: 0 3px 8px -3px rgba(10, 48, 56, 0.5);
+  }
+
+  .menu-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--line-strong);
+    background: rgba(255, 253, 249, 0.7);
+    color: var(--teal-900);
+  }
+
+  .menu-btn :global(.menu-btn__close) {
+    display: none;
+  }
+
+  .menu-btn[aria-expanded='true'] :global(.menu-btn__open) {
+    display: none;
+  }
+
+  .menu-btn[aria-expanded='true'] :global(.menu-btn__close) {
+    display: inline-block;
+  }
+
+  .mobile-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow-lg);
+    animation: fade 0.18s ease both;
+  }
+
+  .mobile-menu__inner {
+    padding-block: 0.85rem 1.4rem;
+  }
+
+  .mobile-menu__list {
+    display: grid;
+    gap: 0.1rem;
+    list-style: none;
+    margin: 0;
+  }
+
+  .mobile-menu__list + .mobile-menu__label {
+    margin-top: 1rem;
+  }
+
+  .mobile-menu__list--compact {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .mobile-menu__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.82rem 0.4rem;
+    border-bottom: 1px solid rgba(13, 60, 70, 0.07);
+    border-radius: 8px;
+    font-size: 1.02rem;
+    font-weight: 680;
+    color: var(--teal-900);
+    text-decoration: none;
+  }
+
+  .mobile-menu__link :global(svg) {
+    color: var(--muted);
+  }
+
+  .mobile-menu__link:hover,
+  .mobile-menu__link.is-active {
+    color: var(--accent-strong);
+  }
+
+  .mobile-menu__link--sm {
+    padding-block: 0.68rem;
+    font-size: 0.95rem;
+    font-weight: 620;
+    color: var(--ink-soft);
+  }
+
+  .mobile-menu__label {
+    padding-inline: 0.4rem;
+    margin-bottom: 0.25rem;
+    font-size: 0.72rem;
+    font-weight: 760;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+  }
+
+  .mobile-menu__cta {
+    display: grid;
+    gap: 0.65rem;
+    margin-top: 1rem;
+    padding-top: 0.25rem;
+  }
+
+  @media (max-width: 980px) {
+    .topbar__loc {
+      display: none;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .topbar__preview-full {
+      display: none;
+    }
+
+    .topbar__preview-short {
+      display: inline;
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .nav {
+      display: block;
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    .mobile-menu {
+      display: none !important;
+    }
+  }
+
+  @media (max-width: 1079px) {
+    .header__inner {
+      min-height: 64px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .header__actions {
+      gap: 0.3rem;
+    }
+
+    .header__actions .icon-btn {
+      display: none;
+    }
+
+    .brand {
+      gap: 0.5rem;
+    }
+
+    .brand__mark {
+      width: 38px;
+      height: 38px;
+    }
+
+    .brand__name {
+      font-size: 0.98rem;
+    }
+
+    .brand__tag {
+      font-size: 0.62rem;
+      letter-spacing: 0.04em;
+    }
+
+    .lang-switch__btn {
+      min-width: 2rem;
+      padding-inline: 0.4rem;
+    }
+  }
+
+  @media (max-width: 390px) {
+    .brand__tag {
+      display: none;
+    }
+
+    .topbar__preview-short .lang-en::after {
+      content: '';
+    }
+
+    .header__inner {
+      gap: 0.5rem;
+    }
+  }
+</style>

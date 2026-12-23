@@ -1,0 +1,456 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import T from '../components/T.astro';
+import { url } from '../lib/url';
+
+const suggestions = [
+  { en: 'water supply', hi: 'पानी' },
+  { en: 'meeting', hi: 'बैठक' },
+  { en: 'lift', hi: 'लिफ्ट' },
+  { en: 'maintenance', hi: 'रखरखाव' },
+  { en: 'emergency', hi: 'आपातकाल' },
+  { en: 'park', hi: 'पार्क' },
+];
+
+const browsable = [
+  { href: url('notices/'), icon: 'bell', en: 'Notices & circulars', hi: 'सूचनाएँ व परिपत्र' },
+  { href: url('minutes/'), icon: 'file-text', en: 'Meeting minutes', hi: 'बैठकों के विवरण' },
+  { href: url('residents/'), icon: 'book-open', en: 'Resident guide', hi: 'निवासी गाइड' },
+  { href: url('faq/'), icon: 'message-circle', en: 'FAQs', hi: 'सामान्य प्रश्न' },
+  { href: url('residents/emergency-contacts/'), icon: 'phone', en: 'Emergency contacts', hi: 'आपातकालीन नंबर' },
+];
+---
+
+<BaseLayout
+  title="Search"
+  description="Search notices, meeting minutes, FAQs and resident information on the DDA RWA LIG Narela website."
+  indexable={false}
+>
+  <PageHero
+    eyebrowEn="Search this website"
+    eyebrowHi="वेबसाइट पर खोजें"
+    titleEn="Find any notice, decision or answer."
+    titleHi="कोई भी सूचना, निर्णय या जवाब खोजें।"
+    leadEn="Search across notices, meeting minutes, the resident guide and FAQs — in English or Hindi. Results open instantly, with no page reload."
+    leadHi="सूचनाओं, बैठकों के विवरण, निवासी गाइड और सामान्य प्रश्नों में खोजें — अंग्रेज़ी या हिंदी में। परिणाम तुरंत खुलते हैं, पृष्ठ दोबारा लोड नहीं करना पड़ता।"
+    icon="search"
+    crumbs={[
+      { en: 'Home', hi: 'मुख्य पृष्ठ', href: url('/') },
+      { en: 'Search', hi: 'खोजें' },
+    ]}
+  />
+
+  <section class="section search-section">
+    <div class="container" data-search-root>
+      <form class="search-box" role="search" data-search-form novalidate>
+        <label class="sr-only" for="site-search">
+          <T en="Search this website" hi="इस वेबसाइट पर खोजें" />
+        </label>
+        <span class="search-box__icon" aria-hidden="true"><Icon name="search" size={22} /></span>
+        <input
+          id="site-search"
+          class="search-box__input"
+          type="search"
+          name="q"
+          placeholder="Search notices, minutes, FAQs…"
+          autocomplete="off"
+          spellcheck="false"
+          enterkeyhint="search"
+          data-search-input
+        />
+        <button type="button" class="search-box__clear" data-search-clear aria-label="Clear search">
+          <Icon name="x" size={18} />
+        </button>
+        <button type="submit" class="btn btn--primary search-box__submit">
+          <T en="Search" hi="खोजें" />
+        </button>
+      </form>
+
+      <div class="search-suggest">
+        <span class="search-suggest__label"><T en="Try searching for:" hi="यह खोजकर देखें:" /></span>
+        <div class="search-suggest__chips">
+          {
+            suggestions.map((item) => (
+              <button type="button" class="search-chip" data-search-suggestion={item.en}>
+                <span class="lang-en" lang="en">{item.en}</span>
+                <span class="lang-hi" lang="hi">{item.hi}</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <p class="search-status" data-search-status role="status" aria-live="polite"></p>
+
+      <div class="search-hint" data-search-hint>
+        <span class="search-hint__icon" aria-hidden="true"><Icon name="search" size={26} /></span>
+        <h2><T en="What would you like to find?" hi="आप क्या खोजना चाहेंगे?" /></h2>
+        <p>
+          <span class="lang-en" lang="en">
+            Search notices, circulars, meeting agendas and minutes, the resident guide and FAQs. Both
+            English and Hindi text are searchable — so “पानी” and “water” both find the supply notice.
+          </span>
+          <span class="lang-hi" lang="hi">
+            सूचनाएँ, परिपत्र, बैठकों के एजेंडा व विवरण, निवासी गाइड और सामान्य प्रश्न खोजें। अंग्रेज़ी और हिंदी
+            दोनों पाठ खोजे जा सकते हैं — इसलिए “पानी” और “water” दोनों पानी की सूचना ढूँढ लेते हैं।
+          </span>
+        </p>
+      </div>
+
+      <div class="callout callout--info search-unavailable" data-search-unavailable hidden>
+        <Icon name="info" size={19} />
+        <p>
+          <T
+            en="Search is not available in this preview right now. The search index is generated when the site is built for publishing, so search works on the live/published site and in local preview after a build."
+            hi="इस प्रीव्यू में खोज अभी उपलब्ध नहीं है। खोज सूचकांक साइट के प्रकाशन-निर्माण (build) के समय बनता है, इसलिए खोज लाइव/प्रकाशित साइट पर और स्थानीय preview में build के बाद काम करती है।"
+          />
+        </p>
+      </div>
+
+      <div class="search-results" data-search-results aria-live="polite"></div>
+
+      <div class="search-browse">
+        <h2 class="search-browse__title"><T en="Or browse by section" hi="या अनुभाग के अनुसार देखें" /></h2>
+        <ul class="search-browse__list">
+          {
+            browsable.map((item) => (
+              <li>
+                <a href={item.href}>
+                  <span class="search-browse__icon" aria-hidden="true"><Icon name={item.icon} size={18} /></span>
+                  <span>
+                    <span class="lang-en" lang="en">{item.en}</span>
+                    <span class="lang-hi" lang="hi">{item.hi}</span>
+                  </span>
+                  <Icon name="chevron-right" size={17} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initSearch } from '../scripts/search';
+  initSearch();
+</script>
+
+<style>
+  .search-section {
+    padding-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    max-width: 52rem;
+    padding: 0.5rem 0.5rem 0.5rem 1.05rem;
+    background: var(--paper);
+    border: 1.5px solid var(--line-strong);
+    border-radius: 24px;
+    box-shadow: var(--shadow-md);
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .search-box:focus-within {
+    border-color: var(--teal-600);
+    box-shadow:
+      0 0 0 4px rgba(22, 106, 115, 0.14),
+      var(--shadow-md);
+  }
+
+  .search-box__icon {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    color: var(--teal-700);
+  }
+
+  .search-box__input {
+    flex: 1;
+    min-width: 0;
+    height: 3rem;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 1.06rem;
+    color: var(--ink);
+  }
+
+  .search-box__input::placeholder {
+    color: #72827c;
+  }
+
+  .search-box__input:focus {
+    outline: none;
+  }
+
+  .search-box__input::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  .search-box__clear {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .search-box__clear:hover {
+    background: var(--cream);
+    color: var(--teal-900);
+  }
+
+  .search-box__submit {
+    flex: none;
+    min-height: 2.95rem;
+    border-radius: 18px;
+    padding-inline: 1.35rem;
+  }
+
+  .search-suggest {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.65rem;
+    margin-top: 1rem;
+  }
+
+  .search-suggest__label {
+    font-size: 0.82rem;
+    font-weight: 650;
+    color: var(--muted);
+  }
+
+  .search-suggest__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .search-chip {
+    padding: 0.38rem 0.78rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    background: var(--paper);
+    color: var(--teal-800);
+    font-size: 0.82rem;
+    font-weight: 650;
+    line-height: 1.3;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .search-chip:hover {
+    background: var(--teal-50);
+    border-color: var(--teal-600);
+    color: var(--teal-900);
+  }
+
+  .search-status {
+    min-height: 1.5rem;
+    margin-top: 1.2rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .search-status[data-state='error'] {
+    color: #9a352b;
+  }
+
+  .search-hint {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: 0.75rem;
+    padding: clamp(1.75rem, 4vw, 2.75rem) 1.5rem;
+    border: 1px dashed var(--line-strong);
+    border-radius: 26px;
+    background: rgba(255, 253, 249, 0.68);
+    text-align: center;
+  }
+
+  .search-hint__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: 18px;
+    background: var(--teal-50);
+    color: var(--teal-700);
+  }
+
+  .search-hint h2 {
+    font-size: 1.35rem;
+  }
+
+  .search-hint p {
+    max-width: 56ch;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .search-unavailable {
+    margin-top: 0.75rem;
+    max-width: 56rem;
+  }
+
+  .search-results {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 0.4rem;
+    max-width: 52rem;
+  }
+
+  .search-results :global(.search-result) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1.1rem 1.25rem 1.05rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    text-decoration: none;
+    box-shadow: var(--shadow-sm);
+    transition:
+      transform 0.2s var(--ease),
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .search-results :global(.search-result:hover) {
+    transform: translateY(-2px);
+    border-color: var(--teal-600);
+    box-shadow: var(--shadow-md);
+  }
+
+  .search-results :global(.search-result__title) {
+    font-size: 1.08rem;
+    font-weight: 750;
+    line-height: 1.4;
+    color: var(--teal-900);
+  }
+
+  .search-results :global(.search-result__excerpt) {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+
+  .search-results :global(.search-result__excerpt mark) {
+    padding: 0.05em 0.22em;
+    border-radius: 5px;
+    background: var(--accent-soft);
+    color: #4f2f08;
+    font-weight: 680;
+  }
+
+  .search-results :global(.search-result__more) {
+    margin-top: 0.2rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent-strong);
+  }
+
+  .search-results :global(.search-result__more)::after {
+    content: ' →';
+  }
+
+  .search-browse {
+    margin-top: clamp(2.5rem, 5vw, 3.75rem);
+    padding-top: clamp(1.75rem, 4vw, 2.5rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .search-browse__title {
+    margin-bottom: 0.95rem;
+    font-size: 1.1rem;
+  }
+
+  .search-browse__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    list-style: none;
+    margin: 0;
+  }
+
+  .search-browse__list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.5rem 0.85rem 0.5rem 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--paper);
+    font-size: 0.88rem;
+    font-weight: 650;
+    color: var(--teal-900);
+    text-decoration: none;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .search-browse__list a:hover {
+    border-color: var(--teal-600);
+    background: var(--teal-50);
+  }
+
+  .search-browse__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    flex: none;
+  }
+
+  .search-browse__list a > :global(svg) {
+    color: var(--muted);
+  }
+
+  @media (max-width: 560px) {
+    .search-box {
+      flex-wrap: wrap;
+      padding: 0.65rem;
+      border-radius: 20px;
+    }
+
+    .search-box__icon {
+      margin-left: 0.35rem;
+    }
+
+    .search-box__input {
+      height: 2.6rem;
+      font-size: 1rem;
+    }
+
+    .search-box__submit {
+      width: 100%;
+      flex-basis: 100%;
+    }
+  }
+</style>

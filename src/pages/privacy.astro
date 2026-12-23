@@ -1,0 +1,500 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import T from '../components/T.astro';
+import { SITE, isLive } from '../data/site';
+import { url } from '../lib/url';
+
+const updated = 'December 2026';
+
+const toc = [
+  { id: 'overview', en: 'Overview', hi: 'सारांश' },
+  { id: 'preview', en: 'What this preview collects', hi: 'यह प्रीव्यू क्या एकत्र करता है' },
+  { id: 'information', en: 'Information you may send', hi: 'आपके द्वारा भेजी जा सकने वाली जानकारी' },
+  { id: 'use', en: 'How information is used', hi: 'जानकारी का उपयोग' },
+  { id: 'sharing', en: 'Storage & third-party services', hi: 'संग्रहण व तृतीय-पक्ष सेवाएँ' },
+  { id: 'cookies', en: 'Cookies & local storage', hi: 'कुकीज़ व स्थानीय स्टोरेज' },
+  { id: 'retention', en: 'How long information is kept', hi: 'जानकारी कब तक रखी जाती है' },
+  { id: 'rights', en: 'Your choices & rights', hi: 'आपके विकल्प व अधिकार' },
+  { id: 'children', en: 'Children & photos', hi: 'बच्चे व तस्वीरें' },
+  { id: 'changes', en: 'Changes to this policy', hi: 'नीति में बदलाव' },
+  { id: 'contact', en: 'Contact for privacy questions', hi: 'गोपनीयता संबंधी संपर्क' },
+];
+---
+
+<BaseLayout
+  title="Privacy policy"
+  description="How the Residents' Welfare Association website for DDA LIG Flats, Pocket-4, Narela handles information — what is collected, why and how you can reach us."
+>
+  <PageHero
+    eyebrowEn="Privacy policy"
+    eyebrowHi="गोपनीयता नीति"
+    titleEn="Your privacy, explained simply."
+    titleHi="आपकी गोपनीयता, आसान शब्दों में।"
+    leadEn="This policy explains what information this website collects, why, and how you can contact the RWA about it. In the current preview build, the website does not collect personal information from visitors."
+    leadHi="यह नीति बताती है कि यह वेबसाइट कौन-सी जानकारी क्यों एकत्र करती है और आप इस बारे में आरडब्ल्यूए से कैसे संपर्क कर सकते हैं। वर्तमान प्रीव्यू संस्करण में वेबसाइट आगंतुकों से व्यक्तिगत जानकारी एकत्र नहीं करती।"
+    icon="lock"
+    crumbs={[
+      { en: 'Home', hi: 'मुख्य पृष्ठ', href: url('/') },
+      { en: 'Privacy policy', hi: 'गोपनीयता नीति' },
+    ]}
+  />
+
+  <section class="section privacy-section">
+    <div class="container">
+      <div class="privacy-layout">
+        <article class="privacy-doc">
+          <div class="callout callout--info privacy-highlight">
+            <Icon name="lock" size={20} />
+            <p>
+              <T
+                en="In short: this preview build has no active contact form, no newsletter, no online payments and no advertising. The only thing stored on your device is your language choice."
+                hi="संक्षेप में: इस प्रीव्यू संस्करण में कोई सक्रिय संपर्क फ़ॉर्म, न्यूज़लेटर, ऑनलाइन भुगतान या विज्ञापन नहीं है। आपके डिवाइस पर केवल आपकी भाषा पसंद सहेजी जाती है।"
+              />
+            </p>
+          </div>
+
+          <p class="privacy-status">
+            <span class="badge badge--neutral">
+              <Icon name="calendar" size={13} />
+              <T en="Last updated: December 2026" hi="अंतिम अद्यतन: दिसंबर 2026" />
+            </span>
+            <span class:list={['badge', isLive ? 'badge--success' : 'badge--sample']}>
+              <Icon name={isLive ? 'check' : 'clock'} size={13} />
+              {isLive ? (
+                <T en="Live website" hi="लाइव वेबसाइट" />
+              ) : (
+                <T en="Preview build" hi="प्रीव्यू संस्करण" />
+              )}
+            </span>
+          </p>
+
+          <section id="overview" class="privacy-block">
+            <h2><span class="privacy-num">01</span><T en="Overview" hi="सारांश" /></h2>
+            <p>
+              <T
+                en={`This website is operated by the Residents' Welfare Association (RWA), DDA LIG Flats, Pocket-4, Sector G7/G8, Narela, Delhi – 110040, for the benefit of its residents. This policy applies to this website only, and not to any other website or service.`}
+                hi="यह वेबसाइट निवासी कल्याण समिति (आरडब्ल्यूए), डीडीए एलआईजी फ्लैट्स, पॉकेट-4, सेक्टर जी7/जी8, नरेला, दिल्ली – 110040 द्वारा अपने निवासियों के लाभ के लिए संचालित है। यह नीति केवल इस वेबसाइट पर लागू होती है, किसी अन्य वेबसाइट या सेवा पर नहीं।"
+              />
+            </p>
+            <p>
+              <T
+                en="We aim to follow the principle of data minimisation: collect only what is needed for a clear purpose, keep it safe, and do not use it for advertising."
+                hi="हम न्यूनतम डेटा के सिद्धांत का पालन करते हैं: केवल स्पष्ट उद्देश्य के लिए आवश्यक जानकारी लें, उसे सुरक्षित रखें और विज्ञापन के लिए उपयोग न करें।"
+              />
+            </p>
+          </section>
+
+          <section id="preview" class="privacy-block">
+            <h2><span class="privacy-num">02</span><T en="What this preview collects" hi="यह प्रीव्यू क्या एकत्र करता है" /></h2>
+            <p>
+              <T
+                en="The website is currently in preview. In this build:"
+                hi="वेबसाइट इस समय प्रीव्यू में है। इस संस्करण में:"
+              />
+            </p>
+            <ul>
+              <li><T en="No contact form submissions are accepted or stored — the form is disabled." hi="कोई संपर्क फ़ॉर्म सबमिशन स्वीकार या संग्रहीत नहीं किया जाता — फ़ॉर्म निष्क्रिय है।" /></li>
+              <li><T en="No resident accounts, logins, online complaints, bookings or payments exist." hi="कोई निवासी खाता, लॉगिन, ऑनलाइन शिकायत, बुकिंग या भुगतान मौजूद नहीं है।" /></li>
+              <li><T en="No advertising, tracking pixels or social-media embeds are used." hi="कोई विज्ञापन, ट्रैकिंग पिक्सेल या सोशल-मीडिया एम्बेड उपयोग नहीं किया जाता।" /></li>
+              <li><T en="Pages are hidden from search engines until the RWA approves the live launch." hi="आरडब्ल्यूए द्वारा लाइव लॉन्च की मंजूरी तक पृष्ठ सर्च इंजन से छिपे रहते हैं।" /></li>
+              <li>
+                <T
+                  en="Your browser or our hosting provider may generate standard technical logs (such as IP address, browser type and time of visit) for security and reliability. The RWA does not use these to identify individual residents."
+                  hi="आपका ब्राउज़र या हमारा होस्टिंग प्रदाता सुरक्षा और विश्वसनीयता के लिए सामान्य तकनीकी लॉग (जैसे आईपी पता, ब्राउज़र का प्रकार और भ्रमण का समय) बना सकता है। आरडब्ल्यूए इनका उपयोग किसी व्यक्तिगत निवासी की पहचान के लिए नहीं करती।"
+                />
+              </li>
+            </ul>
+          </section>
+
+          <section id="information" class="privacy-block">
+            <h2><span class="privacy-num">03</span><T en="Information you may send" hi="आपके द्वारा भेजी जा सकने वाली जानकारी" /></h2>
+            <p>
+              <T
+                en="If the contact form is switched on after RWA approval, it will ask for only:"
+                hi="यदि आरडब्ल्यूए की मंजूरी के बाद संपर्क फ़ॉर्म चालू किया जाता है, तो वह केवल यह जानकारी माँगेगा:"
+              />
+            </p>
+            <ul>
+              <li><T en="Your name (required)." hi="आपका नाम (आवश्यक)।" /></li>
+              <li><T en="Block and flat number (optional — helps the RWA respond to resident matters)." hi="ब्लॉक और फ्लैट नंबर (वैकल्पिक — निवासी विषयों में जवाब देने में मदद करता है)।" /></li>
+              <li><T en="A phone number or email address so the RWA can reply (required)." hi="फ़ोन नंबर या ईमेल पता ताकि आरडब्ल्यूए जवाब दे सके (आवश्यक)।" /></li>
+              <li><T en="A subject and your message (required)." hi="विषय और आपका संदेश (आवश्यक)।" /></li>
+            </ul>
+            <p>
+              <T
+                en="Please do not send sensitive identity documents (such as Aadhaar, PAN, bank account or card numbers) or anyone else's personal information without their permission. If you share a photograph, you confirm you have the consent of any identifiable person in it."
+                hi="कृपया संवेदनशील पहचान दस्तावेज़ (जैसे आधार, पैन, बैंक खाता या कार्ड नंबर) या किसी अन्य की व्यक्तिगत जानकारी उनकी अनुमति के बिना न भेजें। यदि आप तस्वीर साझा करते हैं, तो आप पुष्टि करते हैं कि उसमें पहचान योग्य व्यक्ति की सहमति है।"
+              />
+            </p>
+            <p>
+              <T
+                en="If you choose to call or email the RWA using details published on this website, your call or email provider and the RWA will handle that communication directly."
+                hi="यदि आप इस वेबसाइट पर प्रकाशित विवरण का उपयोग करके आरडब्ल्यूए को कॉल या ईमेल करते हैं, तो आपका कॉल/ईमेल प्रदाता और आरडब्ल्यूए उस संवाद को सीधे संभालेंगे।"
+              />
+            </p>
+          </section>
+
+          <section id="use" class="privacy-block">
+            <h2><span class="privacy-num">04</span><T en="How information is used" hi="जानकारी का उपयोग" /></h2>
+            <p>
+              <T
+                en="Information sent through the contact form (once enabled) will be used only to:"
+                hi="संपर्क फ़ॉर्म (चालू होने पर) से भेजी गई जानकारी का उपयोग केवल इनके लिए होगा:"
+              />
+            </p>
+            <ul>
+              <li><T en="Read and respond to your question, suggestion or feedback." hi="आपके प्रश्न, सुझाव या प्रतिक्रिया को पढ़ना और उसका उत्तर देना।" /></li>
+              <li><T en="Publish a notice, correction or approved photograph you have submitted." hi="आपके द्वारा भेजी गई सूचना, सुधार या स्वीकृत तस्वीर प्रकाशित करना।" /></li>
+              <li><T en="Maintain the RWA's records of correspondence when needed." hi="आवश्यकता पर आरडब्ल्यूए के पत्राचार अभिलेख रखना।" /></li>
+            </ul>
+            <p>
+              <T
+                en="We do not sell, rent or trade your information. We do not use it for commercial advertising."
+                hi="हम आपकी जानकारी न बेचते हैं, न किराए पर देते हैं, न उसका व्यापार करते हैं। हम इसका उपयोग व्यावसायिक विज्ञापन के लिए नहीं करते।"
+              />
+            </p>
+          </section>
+
+          <section id="sharing" class="privacy-block">
+            <h2><span class="privacy-num">05</span><T en="Storage & third-party services" hi="संग्रहण व तृतीय-पक्ष सेवाएँ" /></h2>
+            <p>
+              <T
+                en="This is a static website hosted on GitHub Pages. When the form is enabled, submissions may be processed by a form-handling provider (such as Formspree) acting on the RWA's instructions, and stored in the RWA's designated inbox. The RWA does not run its own database of resident accounts."
+                hi="यह गिटहब पेजेज़ पर होस्ट की गई स्टैटिक वेबसाइट है। फ़ॉर्म चालू होने पर सबमिशन एक फ़ॉर्म-प्रबंधन प्रदाता (जैसे फ़ॉर्मस्प्री) द्वारा आरडब्ल्यूए के निर्देशानुसार संसाधित हो सकते हैं और आरडब्ल्यूए के निर्धारित इनबॉक्स में संग्रहीत हो सकते हैं। आरडब्ल्यूए अपना निवासी खाता डेटाबेस नहीं चलाती।"
+              />
+            </p>
+            <ul>
+              <li>
+                <T
+                  en="GitHub Pages (hosting): receives technical request data needed to deliver web pages. See GitHub's privacy statement for details."
+                  hi="गिटहब पेजेज़ (होस्टिंग): वेब पृष्ठ पहुँचाने के लिए आवश्यक तकनीकी अनुरोध डेटा प्राप्त करता है। विवरण के लिए गिटहब की गोपनीयता सूचना देखें।"
+                />
+              </li>
+              <li>
+                <T
+                  en="OpenStreetMap (map on the contact page): when the map loads, your browser requests map tiles from OpenStreetMap servers. The embedded map is used only to show the approximate neighbourhood location."
+                  hi="ओपनस्ट्रीटमैप (संपर्क पृष्ठ पर मैप): मैप लोड होने पर आपका ब्राउज़र ओपनस्ट्रीटमैप सर्वर से मैप टाइल्स का अनुरोध करता है। एम्बेडेड मैप केवल मोहल्ले का अनुमानित स्थान दिखाने के लिए है।"
+                />
+              </li>
+              <li>
+                <T
+                  en="Optional visit statistics: if the RWA chooses to enable privacy-friendly counting (for example GoatCounter), it will count page visits without cookies or personal profiles. If enabled, it will be noted here."
+                  hi="वैकल्पिक विज़िट आँकड़े: यदि आरडब्ल्यूए गोपनीयता-हितैषी गिनती (जैसे गोटकाउंटर) चालू करती है, तो वह बिना कुकीज़ या व्यक्तिगत प्रोफ़ाइल के पृष्ठ विज़िट गिनेगी। चालू होने पर यहाँ उल्लेख किया जाएगा।"
+                />
+              </li>
+              <li>
+                <T
+                  en="We may disclose information if required to do so by law or to protect the safety of residents."
+                  hi="कानूनी आवश्यकता होने पर या निवासियों की सुरक्षा के लिए हम जानकारी प्रकट कर सकते हैं।"
+                />
+              </li>
+            </ul>
+          </section>
+
+          <section id="cookies" class="privacy-block">
+            <h2><span class="privacy-num">06</span><T en="Cookies & local storage" hi="कुकीज़ व स्थानीय स्टोरेज" /></h2>
+            <p>
+              <T
+                en="This website does not use advertising or analytics cookies. To remember whether you chose English or Hindi, your browser stores a single preference in local storage on your device. It contains only your language choice, is not sent to any server, and you can clear it at any time from your browser settings."
+                hi="यह वेबसाइट विज्ञापन या एनालिटिक्स कुकीज़ का उपयोग नहीं करती। आपने अंग्रेज़ी या हिंदी चुनी है यह याद रखने के लिए आपका ब्राउज़र आपके डिवाइस के स्थानीय स्टोरेज में एक पसंद सहेजता है। इसमें केवल भाषा का विकल्प होता है, यह किसी सर्वर पर नहीं भेजा जाता, और आप इसे कभी भी ब्राउज़र सेटिंग्स से हटा सकते हैं।"
+              />
+            </p>
+          </section>
+
+          <section id="retention" class="privacy-block">
+            <h2><span class="privacy-num">07</span><T en="How long information is kept" hi="जानकारी कब तक रखी जाती है" /></h2>
+            <p>
+              <T
+                en="Contact messages, once the form is enabled, will be kept only as long as needed to respond and to maintain necessary RWA records, and then deleted or archived securely. Public website content (notices, minutes, FAQs) contains no visitor personal information."
+                hi="संपर्क संदेश, फ़ॉर्म चालू होने पर, केवल जवाब देने और आवश्यक आरडब्ल्यूए अभिलेख रखने तक रखे जाएँगे, और उसके बाद सुरक्षित रूप से हटा या संग्रहीत किए जाएँगे। सार्वजनिक वेबसाइट सामग्री (सूचनाएँ, विवरण, सामान्य प्रश्न) में आगंतुकों की व्यक्तिगत जानकारी नहीं होती।"
+              />
+            </p>
+          </section>
+
+          <section id="rights" class="privacy-block">
+            <h2><span class="privacy-num">08</span><T en="Your choices & rights" hi="आपके विकल्प व अधिकार" /></h2>
+            <p>
+              <T
+                en="You may ask the RWA whether it holds any information about you, request a correction, or ask for it to be deleted where there is no legal or record-keeping requirement to keep it. You can also choose not to use the contact form and speak to the RWA office in person instead. Switch the language anytime using the हिं / EN button."
+                hi="आप आरडब्ल्यूए से पूछ सकते हैं कि उसके पास आपकी कोई जानकारी है या नहीं, सुधार का अनुरोध कर सकते हैं, या जहाँ कानूनी या अभिलेख रखने की आवश्यकता न हो वहाँ उसे हटाने के लिए कह सकते हैं। आप संपर्क फ़ॉर्म का उपयोग न करके सीधे आरडब्ल्यूए कार्यालय में भी बात कर सकते हैं। हिं / EN बटन से कभी भी भाषा बदलें।"
+              />
+            </p>
+          </section>
+
+          <section id="children" class="privacy-block">
+            <h2><span class="privacy-num">09</span><T en="Children & photos" hi="बच्चे व तस्वीरें" /></h2>
+            <p>
+              <T
+                en="This website is intended for residents and the general public, and does not knowingly collect information from children. Photographs showing identifiable residents, especially children, are published only with the consent of the parent or guardian. If you would like a photo removed, contact the RWA office and it will be taken down."
+                hi="यह वेबसाइट निवासियों और आम जनता के लिए है और बच्चों से जानबूझकर कोई जानकारी एकत्र नहीं करती। पहचान योग्य निवासियों, विशेषकर बच्चों की तस्वीरें केवल माता-पिता या संरक्षक की सहमति से प्रकाशित होती हैं। यदि आप किसी तस्वीर को हटवाना चाहते हैं, तो आरडब्ल्यूए कार्यालय से संपर्क करें; उसे हटा दिया जाएगा।"
+              />
+            </p>
+          </section>
+
+          <section id="changes" class="privacy-block">
+            <h2><span class="privacy-num">10</span><T en="Changes to this policy" hi="नीति में बदलाव" /></h2>
+            <p>
+              <T
+                en="When new features are added — for example an active contact form, newsletter or online services — this policy will be updated before those features go live, and the updated date at the top of this page will change."
+                hi="जब नई सुविधाएँ जोड़ी जाएँगी — जैसे सक्रिय संपर्क फ़ॉर्म, न्यूज़लेटर या ऑनलाइन सेवाएँ — तो उनके चालू होने से पहले यह नीति अद्यतन की जाएगी और इस पृष्ठ के ऊपर दी अद्यतन तिथि बदल जाएगी।"
+              />
+            </p>
+          </section>
+
+          <section id="contact" class="privacy-block">
+            <h2><span class="privacy-num">11</span><T en="Contact for privacy questions" hi="गोपनीयता संबंधी संपर्क" /></h2>
+            <p>
+              <T
+                en="For any question or request about this policy or your information, please contact the RWA office at the address below. Official phone and email will be published on the contact page once confirmed."
+                hi="इस नीति या अपनी जानकारी के बारे में किसी भी प्रश्न या अनुरोध के लिए कृपया नीचे दिए पते पर आरडब्ल्यूए कार्यालय से संपर्क करें। आधिकारिक फ़ोन और ईमेल की पुष्टि होने पर संपर्क पृष्ठ पर प्रकाशित किए जाएँगे।"
+              />
+            </p>
+            <div class="privacy-contact">
+              <Icon name="map-pin" size={18} />
+              <span>
+                {SITE.legalName},<br />
+                {SITE.address.line1}, {SITE.address.line2}, {SITE.address.line3}
+              </span>
+            </div>
+            <div class="cluster privacy-actions">
+              <a class="btn btn--primary" href={url('contact/')}>
+                <Icon name="mail" size={17} />
+                <T en="Open the contact page" hi="संपर्क पृष्ठ खोलें" />
+              </a>
+              <a class="btn btn--outline" href={url('faq/')}>
+                <T en="Read the FAQs" hi="सामान्य प्रश्न पढ़ें" />
+              </a>
+            </div>
+          </section>
+        </article>
+
+        <aside class="privacy-toc" aria-label="On this page">
+          <div class="privacy-toc__card">
+            <h2 class="privacy-toc__title"><T en="On this page" hi="इस पृष्ठ पर" /></h2>
+            <ol>
+              {
+                toc.map((item) => (
+                  <li>
+                    <a href={`#${item.id}`}>
+                      <span class="lang-en" lang="en">{item.en}</span>
+                      <span class="lang-hi" lang="hi">{item.hi}</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ol>
+            <p class="privacy-toc__meta">
+              <T en={`Updated ${updated}`} hi="अद्यतन दिसंबर 2026" />
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .privacy-section {
+    padding-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .privacy-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(13rem, 16rem);
+    gap: clamp(1.75rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .privacy-doc {
+    max-width: 46rem;
+    min-width: 0;
+  }
+
+  .privacy-highlight {
+    margin-bottom: 1.1rem;
+  }
+
+  .privacy-status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .privacy-block {
+    padding-top: 1.9rem;
+    margin-top: 1.9rem;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+
+  .privacy-block h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    margin-bottom: 0.85rem;
+    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+    line-height: 1.3;
+  }
+
+  .privacy-num {
+    font-size: 0.82rem;
+    font-weight: 780;
+    letter-spacing: 0.04em;
+    color: var(--accent-strong);
+  }
+
+  .privacy-block p {
+    margin-bottom: 0.9rem;
+    font-size: 0.98rem;
+    line-height: 1.78;
+    color: var(--ink-soft);
+  }
+
+  .privacy-block ul {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0.4rem 0 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .privacy-block ul li {
+    position: relative;
+    padding-left: 1.5rem;
+    font-size: 0.96rem;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+
+  .privacy-block ul li::before {
+    content: '';
+    position: absolute;
+    left: 0.25rem;
+    top: 0.62rem;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .privacy-contact {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    padding: 1rem 1.1rem;
+    border-radius: 18px;
+    background: var(--teal-50);
+    border: 1px solid #cfe5e2;
+    font-size: 0.93rem;
+    font-weight: 600;
+    line-height: 1.65;
+    color: var(--teal-900);
+  }
+
+  .privacy-contact :global(svg) {
+    flex: none;
+    margin-top: 0.2rem;
+    color: var(--teal-700);
+  }
+
+  .privacy-actions {
+    margin-top: 1.4rem;
+  }
+
+  .privacy-toc {
+    position: sticky;
+    top: calc(var(--header-h) + 1.25rem);
+  }
+
+  .privacy-toc__card {
+    padding: 1.25rem 1.15rem 1.1rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .privacy-toc__title {
+    margin-bottom: 0.6rem;
+    padding-inline: 0.4rem;
+    font-size: 0.76rem;
+    font-weight: 780;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .privacy-toc ol {
+    display: grid;
+    gap: 0.05rem;
+    list-style: none;
+    margin: 0;
+    counter-reset: toc;
+  }
+
+  .privacy-toc a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    padding: 0.42rem 0.45rem;
+    border-radius: 9px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .privacy-toc a::before {
+    counter-increment: toc;
+    content: counter(toc, decimal-leading-zero);
+    font-size: 0.68rem;
+    font-weight: 760;
+    color: var(--accent-strong);
+  }
+
+  .privacy-toc a:hover {
+    background: var(--teal-50);
+    color: var(--teal-900);
+  }
+
+  .privacy-toc__meta {
+    margin-top: 0.8rem;
+    padding: 0.7rem 0.45rem 0;
+    border-top: 1px solid var(--line);
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 920px) {
+    .privacy-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .privacy-toc {
+      position: static;
+      order: -1;
+    }
+
+    .privacy-toc ol {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .privacy-toc ol {
+      grid-template-columns: 1fr;
+    }
+
+    .privacy-actions .btn {
+      flex: 1 1 auto;
+    }
+  }
+</style>

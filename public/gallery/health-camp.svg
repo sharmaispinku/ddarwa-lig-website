@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img">
+<defs>
+<linearGradient id="hc-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf7ef" stop-opacity="1"/><stop offset="1" stop-color="#eef7f3" stop-opacity="1"/></linearGradient>
+</defs>
+
+  <rect width="800" height="600" fill="url(#hc-bg)"/>
+  <rect y="470" width="800" height="130" fill="#d9eeec"/>
+  <circle cx="690" cy="96" r="120" fill="#ffe6c4" opacity="0.55"/>
+  <circle cx="690" cy="96" r="74" fill="#ffe6c4" opacity="0.8"/>
+  <!-- canopy -->
+  <g>
+    <rect x="86" y="188" width="12" height="320" rx="6" fill="#c8d3d1"/>
+    <rect x="462" y="188" width="12" height="320" rx="6" fill="#c8d3d1"/>
+    <path d="M58 190 L500 190 L474 130 L84 130 Z" fill="#f09a2a"/>
+    <path d="M84 130 L112 130 L104 190 L76 190 Z" fill="#fff3df" opacity="0.92"/><path d="M149 130 L177 130 L169 190 L141 190 Z" fill="#fff3df" opacity="0.92"/><path d="M214 130 L242 130 L234 190 L206 190 Z" fill="#fff3df" opacity="0.92"/><path d="M279 130 L307 130 L299 190 L271 190 Z" fill="#fff3df" opacity="0.92"/><path d="M344 130 L372 130 L364 190 L336 190 Z" fill="#fff3df" opacity="0.92"/><path d="M409 130 L437 130 L429 190 L401 190 Z" fill="#fff3df" opacity="0.92"/>
+    <rect x="58" y="190" width="442" height="22" rx="11" fill="#c9770f"/>
+    <circle cx="74" cy="213" r="17" fill="#c9770f"/><circle cx="125" cy="213" r="17" fill="#fff3df"/><circle cx="176" cy="213" r="17" fill="#c9770f"/><circle cx="227" cy="213" r="17" fill="#fff3df"/><circle cx="278" cy="213" r="17" fill="#c9770f"/><circle cx="329" cy="213" r="17" fill="#fff3df"/><circle cx="380" cy="213" r="17" fill="#c9770f"/><circle cx="431" cy="213" r="17" fill="#fff3df"/><circle cx="482" cy="213" r="17" fill="#c9770f"/>
+    <path d="M40 230 L40 252 L518 252 L518 230 Z" fill="none"/>
+    <rect x="40" y="232" width="16" height="16" rx="4" fill="#c9770f"/>
+    <rect x="498" y="232" width="16" height="16" rx="4" fill="#c9770f"/>
+  </g>
+  <!-- doctor behind desk -->
+  <g transform="translate(300 330)">
+    <path d="M-58 160 Q-58 68 0 68 Q58 68 58 160 Z" fill="#ffffff" stroke="#d6e2df" stroke-width="2"/>
+    <path d="M-22 68 L0 110 L22 68 Z" fill="#166a73"/>
+    <path d="M-58 150 Q-80 120 -72 96" stroke="#ffffff" stroke-width="20" stroke-linecap="round" fill="none" stroke-opacity="0"/>
+    <circle cx="0" cy="30" r="38" fill="#f2c9a3"/>
+    <path d="M-38 22 Q-38 -14 0 -14 Q38 -14 38 22 Q24 4 0 6 Q-24 4 -38 22 Z" fill="#2b2320"/>
+    <circle cx="-13" cy="30" r="3.6" fill="#2b2320"/>
+    <circle cx="13" cy="30" r="3.6" fill="#2b2320"/>
+    <path d="M-11 46 Q0 54 11 46" stroke="#2b2320" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="78" cy="140" r="11" fill="#d9eeec" stroke="#166a73" stroke-width="3"/>
+    <path d="M0 70 L0 98" stroke="#166a73" stroke-width="5"/>
+    <circle cx="0" cy="106" r="9" fill="#166a73"/>
+  </g>
+  <!-- desk -->
+  <rect x="150" y="452" width="420" height="24" rx="10" fill="#10505c"/>
+  <rect x="176" y="476" width="368" height="94" rx="10" fill="#166a73"/>
+  <rect x="176" y="498" width="368" height="26" fill="#ffffff" opacity="0.92"/>
+  <path d="M336 511 h14 v-8 h12 v16 h-12 v8 h-14 z" fill="#cf463c" transform="translate(4 0)"/>
+  <rect x="392" y="505" width="110" height="12" rx="6" fill="#d9eeec"/>
+  <!-- resident seated -->
+  <g transform="translate(628 430)">
+    <rect x="-40" y="60" width="80" height="16" rx="8" fill="#6f4526"/>
+    <rect x="-34" y="76" width="12" height="70" rx="5" fill="#6f4526"/>
+    <rect x="22" y="76" width="12" height="70" rx="5" fill="#6f4526"/>
+    <path d="M-34 66 Q-42 10 0 6 Q44 8 40 66 Z" fill="#4c6fbd"/>
+    <circle cx="4" cy="-22" r="30" fill="#cf9668"/>
+    <path d="M-26 -26 Q-24 -58 6 -56 Q38 -54 34 -20 Q20 -40 0 -38 Q-16 -38 -26 -26 Z" fill="#2b2320"/>
+    <circle cx="-7" cy="-18" r="3" fill="#2b2320"/>
+    <circle cx="14" cy="-18" r="3" fill="#2b2320"/>
+    <path d="M-3 -6 Q5 -1 13 -6" stroke="#2b2320" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- foreground medical props -->
+  <g transform="translate(116 520)">
+    <rect x="-52" y="-52" width="104" height="86" rx="16" fill="#ffffff" stroke="#cfdedb" stroke-width="3"/>
+    <rect x="-46" y="-58" width="92" height="18" rx="8" fill="#166a73"/>
+    <rect x="-11" y="-36" width="22" height="56" rx="4" fill="#cf463c" transform="translate(0 -58)"/>
+    <rect x="-28" y="-19" width="56" height="22" rx="4" fill="#cf463c" transform="translate(0 -58)"/>
+  </g>
+  <!-- stethoscope on desk -->
+  <g transform="translate(232 420)" fill="none" stroke-linecap="round">
+    <path d="M-36 -24 Q-40 26 0 30 Q40 26 36 -24" stroke="#166a73" stroke-width="6"/>
+    <circle cx="-36" cy="-28" r="6" fill="#166a73"/>
+    <circle cx="36" cy="-28" r="6" fill="#166a73"/>
+    <path d="M0 30 L0 54" stroke="#166a73" stroke-width="6"/>
+    <circle cx="0" cy="64" r="14" fill="#d9eeec" stroke="#166a73" stroke-width="6"/>
+  </g>
+  <!-- heart balloon -->
+  <g transform="translate(706 304)">
+    <path d="M0 26 C-46 -6 -34 -48 -8 -40 C-2 -38 0 -32 0 -28 C0 -32 2 -38 8 -40 C34 -48 46 -6 0 26 Z" fill="#cf463c" opacity="0.92"/>
+    <path d="M0 26 Q6 58 -8 86" stroke="#cf463c" stroke-width="3" fill="none" opacity="0.6"/>
+  </g>
+  <g transform="translate(736 566)"><circle cx="0" cy="-5" r="5" fill="#f09a2a"/><circle cx="5" cy="0" r="5" fill="#f09a2a"/><circle cx="0" cy="5" r="5" fill="#f09a2a"/><circle cx="-5" cy="0" r="5" fill="#f09a2a"/><circle cx="0" cy="0" r="4" fill="#fff3c4"/></g>
+  <g transform="translate(760 540)"><circle cx="0" cy="-5" r="5" fill="#e98b8b"/><circle cx="5" cy="0" r="5" fill="#e98b8b"/><circle cx="0" cy="5" r="5" fill="#e98b8b"/><circle cx="-5" cy="0" r="5" fill="#e98b8b"/><circle cx="0" cy="0" r="4" fill="#fff3c4"/></g>
+  
+</svg>

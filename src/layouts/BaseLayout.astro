@@ -1,0 +1,151 @@
+---
+import '@fontsource-variable/noto-sans';
+import '@fontsource-variable/noto-sans-devanagari';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE, goatcounter, isLive } from '../data/site';
+import { BASE, url } from '../lib/url';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  indexable?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  image = 'og-cover.png',
+  imageAlt = `${SITE.name} — ${SITE.tagline}`,
+  type = 'website',
+  indexable = true,
+  jsonLd = [],
+} = Astro.props;
+
+const site = Astro.site ?? new URL('https://example.invalid');
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL(url(image), site).href;
+const pageTitle = title === SITE.name ? `${SITE.name} — ${SITE.tagline}` : `${title} | ${SITE.name}`;
+const allowIndexing = isLive && indexable;
+const robots = allowIndexing ? 'index, follow, max-image-preview:large' : 'noindex, nofollow';
+const siteRoot = new URL(url('/'), site).href;
+
+const organizationLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${siteRoot}#organization`,
+  name: SITE.legalName,
+  alternateName: [SITE.name, SITE.nameHi],
+  url: siteRoot,
+  logo: new URL(url('favicon.svg'), site).href,
+  description: SITE.description,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Pocket-4, DDA LIG Flats, Sector G7/G8, Narela',
+    addressLocality: 'Delhi',
+    postalCode: '110040',
+    addressCountry: 'IN',
+  },
+  areaServed: {
+    '@type': 'Place',
+    name: 'Pocket-4, Sector G7/G8, Narela, Delhi 110040',
+  },
+};
+
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${siteRoot}#website`,
+  name: SITE.name,
+  alternateName: SITE.nameHi,
+  url: siteRoot,
+  inLanguage: ['en-IN', 'hi-IN'],
+  publisher: { '@id': `${siteRoot}#organization` },
+};
+
+const structuredData = [
+  organizationLd,
+  websiteLd,
+  ...(Array.isArray(jsonLd) ? jsonLd : [jsonLd]),
+];
+---
+
+<!doctype html>
+<html lang="en" data-lang="en" data-base={BASE}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <meta name="theme-color" content="#0d3c46" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <link rel="icon" type="image/png" sizes="32x32" href={url('favicon-32.png')} />
+    <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
+    <link rel="manifest" href={url('site.webmanifest')} />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale:alternate" content="hi_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {allowIndexing && <link rel="sitemap" href={url('sitemap-index.xml')} />}
+
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ddarwa-lang');
+          if (saved === 'hi' || saved === 'en') {
+            document.documentElement.lang = saved;
+            document.documentElement.dataset.lang = saved;
+          }
+        } catch (e) {
+          /* localStorage can be unavailable in private modes — ignore */
+        }
+      })();
+    </script>
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body data-pagefind-ignore={!indexable ? 'true' : undefined}>
+    <a class="skip-link" href="#main-content">
+      <span class="lang-en" lang="en">Skip to main content</span>
+      <span class="lang-hi" lang="hi">मुख्य सामग्री पर जाएँ</span>
+    </a>
+    <Header />
+    <main
+      id="main-content"
+      tabindex="-1"
+      data-pagefind-body={indexable ? 'true' : undefined}
+    >
+      <slot />
+    </main>
+    <Footer />
+    {
+      goatcounter && isLive && (
+        <script is:inline async data-goatcounter={goatcounter} src="https://gc.zgo.at/count.js" />
+      )
+    }
+    <script>
+      import { initSite } from '../scripts/site';
+      initSite();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,431 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import T from '../components/T.astro';
+import { committeeRoles } from '../data/committee';
+import { url } from '../lib/url';
+
+const howItWorks = [
+  {
+    icon: 'users',
+    titleEn: 'General Body',
+    titleHi: 'महासभा',
+    textEn: 'All resident households of Pocket-4 form the General Body — the final authority on major decisions, accounts and works.',
+    textHi: 'पॉकेट-4 के सभी निवासी परिवार महासभा बनाते हैं — प्रमुख निर्णयों, लेखों और कार्यों के लिए अंतिम प्राधिकारी।',
+  },
+  {
+    icon: 'shield',
+    titleEn: 'Executive Committee',
+    titleHi: 'कार्यकारिणी समिति',
+    textEn: 'Office-bearers and executive members are chosen from among residents to run day-to-day RWA work and report to the General Body.',
+    textHi: 'पदाधिकारी और कार्यकारिणी सदस्य निवासियों में से चुने जाते हैं, जो आरडब्ल्यूए का दैनिक कार्य संभालते हैं और महासभा को रिपोर्ट देते हैं।',
+  },
+  {
+    icon: 'file-text',
+    titleEn: 'Records & accountability',
+    titleHi: 'अभिलेख व जवाबदेही',
+    textEn: 'Agendas, minutes, decisions and financial summaries are placed before residents through meetings and the notice board.',
+    textHi: 'एजेंडा, कार्यवृत्त, निर्णय और वित्तीय सारांश बैठकों तथा सूचना पट्ट के माध्यम से निवासियों के समक्ष रखे जाते हैं।',
+  },
+];
+---
+
+<BaseLayout
+  title="Our committee"
+  description="Roles and responsibilities of the Residents' Welfare Association Executive Committee, DDA LIG Flats, Pocket-4, Sector G7/G8, Narela. Names and contact details will be published after RWA confirmation."
+>
+  <PageHero
+    eyebrowEn="Executive Committee"
+    eyebrowHi="कार्यकारिणी समिति"
+    titleEn="The residents who keep things moving."
+    titleHi="वे निवासी, जो काम आगे बढ़ाते हैं।"
+    leadEn="The RWA Executive Committee is made up of residents who volunteer their time to represent Pocket-4, coordinate works and keep every household informed."
+    leadHi="आरडब्ल्यूए कार्यकारिणी समिति उन निवासियों से बनी है जो अपना समय स्वेच्छा से देकर पॉकेट-4 का प्रतिनिधित्व करते हैं, कार्यों का समन्वय करते हैं और हर परिवार को जानकारी देते हैं।"
+    icon="users"
+    crumbs={[
+      { en: 'Home', hi: 'मुख्य पृष्ठ', href: url('/') },
+      { en: 'Our committee', hi: 'हमारी कार्यकारिणी' },
+    ]}
+  />
+
+  <section class="section committee-section">
+    <div class="container">
+      <div class="callout callout--info committee-note">
+        <Icon name="info" size={19} />
+        <p>
+          <T
+            en="Committee names, designations and contact details are awaited from the RWA. The roles below describe responsibilities only. No member's name or number is shown until the office-bearers confirm the list and consent to publication."
+            hi="कार्यकारिणी के नाम, पद और संपर्क विवरण आरडब्ल्यूए से प्राप्त होने बाकी हैं। नीचे दिए भूमिकाएँ केवल जिम्मेदारियाँ बताती हैं। पदाधिकारियों द्वारा सूची की पुष्टि और प्रकाशन की सहमति तक किसी सदस्य का नाम या नंबर नहीं दिखाया गया है।"
+          />
+        </p>
+      </div>
+
+      <div class="section-head committee-head">
+        <div class="section-head__text">
+          <span class="eyebrow"><T en="Office-bearers & members" hi="पदाधिकारी व सदस्य" /></span>
+          <h2><T en="Roles on the committee" hi="कार्यकारिणी की भूमिकाएँ" /></h2>
+          <p class="lead">
+            <T
+              en="An Executive Committee typically includes the following roles. The exact composition follows the RWA's approved constitution."
+              hi="कार्यकारिणी में सामान्यतः निम्नलिखित भूमिकाएँ होती हैं। सटीक गठन आरडब्ल्यूए के स्वीकृत संविधान के अनुसार होता है।"
+            />
+          </p>
+        </div>
+      </div>
+
+      <div class="committee-grid">
+        {
+          committeeRoles.map((role, index) => (
+            <article class="committee-card">
+              <div class="committee-card__head">
+                <span class="committee-card__icon" aria-hidden="true">
+                  <Icon name={role.icon} size={24} />
+                </span>
+                <span class="badge badge--neutral committee-card__status">
+                  <Icon name="clock" size={13} />
+                  <span class="lang-en" lang="en">Name awaited</span>
+                  <span class="lang-hi" lang="hi">नाम प्रतीक्षित</span>
+                </span>
+              </div>
+              <p class="committee-card__num">
+                {String(index + 1).padStart(2, '0')} · <T en="Role" hi="भूमिका" />
+              </p>
+              <h3 class="committee-card__role">
+                <span class="lang-en" lang="en">{role.roleEn}</span>
+                <span class="lang-hi" lang="hi">{role.roleHi}</span>
+              </h3>
+              <p class="committee-card__desc">
+                <span class="lang-en" lang="en">{role.descEn}</span>
+                <span class="lang-hi" lang="hi">{role.descHi}</span>
+              </p>
+              {
+                role.seats && (
+                  <p class="committee-card__seats">
+                    <Icon name="users" size={15} />
+                    <T en={role.seats} hi="सदस्यों की संख्या आरडब्ल्यूए संविधान के अनुसार" />
+                  </p>
+                )
+              }
+              <p class="committee-card__pending">
+                <span class="committee-card__pending-dot" aria-hidden="true"></span>
+                <T en="Awaiting RWA confirmation" hi="आरडब्ल्यूए पुष्टि लंबित" />
+              </p>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="committee-process">
+        <div class="committee-process__intro">
+          <span class="eyebrow"><T en="How the committee works" hi="समिति कैसे काम करती है" /></span>
+          <h2><T en="Residents first, decisions together." hi="निवासी पहले, निर्णय साथ-साथ।" /></h2>
+          <p>
+            <T
+              en="The committee is accountable to the General Body of residents. Major works, expenditure and policy matters are discussed and approved in General Body meetings, and the record is published on this website."
+              hi="समिति निवासियों की महासभा के प्रति जवाबदेह है। प्रमुख कार्य, व्यय और नीतिगत विषय महासभा की बैठकों में चर्चा व स्वीकृत किए जाते हैं, और उनका अभिलेख इस वेबसाइट पर प्रकाशित होता है।"
+            />
+          </p>
+          <a class="btn btn--primary" href={url('minutes/')}>
+            <Icon name="file-text" size={17} />
+            <T en="Read meeting minutes" hi="बैठकों के विवरण पढ़ें" />
+          </a>
+        </div>
+
+        <ol class="process-list">
+          {
+            howItWorks.map((item, index) => (
+              <li class="process-step">
+                <span class="process-step__num">{index + 1}</span>
+                <div>
+                  <h3>
+                    <span class="lang-en" lang="en">{item.titleEn}</span>
+                    <span class="lang-hi" lang="hi">{item.titleHi}</span>
+                  </h3>
+                  <p>
+                    <span class="lang-en" lang="en">{item.textEn}</span>
+                    <span class="lang-hi" lang="hi">{item.textHi}</span>
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <div class="committee-contact card card--pad">
+        <span class="icon-tile icon-tile--accent icon-tile--lg" aria-hidden="true">
+          <Icon name="mail" size={26} />
+        </span>
+        <div class="committee-contact__text">
+          <h2><T en="Want to reach an office-bearer?" hi="किसी पदाधिकारी से संपर्क करना है?" /></h2>
+          <p>
+            <T
+              en="Official phone numbers and email addresses for the committee will be added here once confirmed. Until then, please use the RWA office address or the contact page."
+              hi="समिति के आधिकारिक फ़ोन नंबर और ईमेल पते पुष्टि होने पर यहाँ जोड़े जाएँगे। तब तक कृपया आरडब्ल्यूए कार्यालय के पते या संपर्क पृष्ठ का उपयोग करें।"
+            />
+          </p>
+        </div>
+        <a class="btn btn--outline" href={url('contact/')}>
+          <T en="Contact the RWA" hi="आरडब्ल्यूए से संपर्क करें" />
+          <Icon name="arrow-right" size={17} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrowEn="Volunteer with the RWA"
+    eyebrowHi="आरडब्ल्यूए के साथ स्वयंसेवा"
+    titleEn="Good neighbours make a great committee."
+    titleHi="अच्छे पड़ोसी मिलकर बनाते हैं बेहतरीन समिति।"
+    textEn="Have a skill, some time or an idea for Pocket-4? The RWA welcomes residents who want to help with events, content, translation or neighbourhood improvements."
+    textHi="पॉकेट-4 के लिए कोई कौशल, समय या विचार है? आरडब्ल्यूए उन निवासियों का स्वागत करती है जो कार्यक्रमों, सामग्री, अनुवाद या मोहल्ले के सुधार में मदद करना चाहते हैं।"
+    primaryHref={url('contact/')}
+    primaryEn="Offer to help"
+    primaryHi="मदद की पेशकश करें"
+    secondaryHref={url('about/')}
+    secondaryEn="About the RWA"
+    secondaryHi="आरडब्ल्यूए के बारे में"
+  />
+</BaseLayout>
+
+<style>
+  .committee-section {
+    padding-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .committee-note {
+    max-width: 64rem;
+  }
+
+  .committee-head {
+    margin-top: clamp(2rem, 4.5vw, 3.25rem);
+  }
+
+  .committee-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.35rem);
+  }
+
+  .committee-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1.45rem 1.35rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: var(--shadow-sm);
+    transition:
+      transform 0.25s var(--ease),
+      box-shadow 0.25s var(--ease),
+      border-color 0.25s ease;
+  }
+
+  .committee-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-md);
+  }
+
+  .committee-card__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .committee-card__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 16px;
+    background: var(--teal-800);
+    color: #ffd08a;
+    flex: none;
+    box-shadow: 0 12px 22px -14px rgba(10, 48, 56, 0.9);
+  }
+
+  .committee-card__status {
+    flex: none;
+  }
+
+  .committee-card__num {
+    margin-bottom: 0.3rem;
+    font-size: 0.72rem;
+    font-weight: 760;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+  }
+
+  .committee-card__role {
+    margin-bottom: 0.6rem;
+    font-size: 1.3rem;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+
+  .committee-card__desc {
+    flex: 1;
+    font-size: 0.93rem;
+    line-height: 1.66;
+    color: var(--muted);
+  }
+
+  .committee-card__seats {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+    margin-top: 0.85rem;
+    padding: 0.55rem 0.7rem;
+    border-radius: 12px;
+    background: var(--cream);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  .committee-card__seats :global(svg) {
+    flex: none;
+    margin-top: 0.12rem;
+    color: var(--teal-600);
+  }
+
+  .committee-card__pending {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 1.05rem;
+    padding-top: 0.85rem;
+    border-top: 1px dashed var(--line-strong);
+    font-size: 0.78rem;
+    font-weight: 650;
+    color: var(--muted);
+  }
+
+  .committee-card__pending-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: none;
+  }
+
+  .committee-process {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(1.75rem, 5vw, 4.5rem);
+    align-items: start;
+    margin-top: clamp(2.75rem, 6vw, 4.5rem);
+    padding-top: clamp(2.25rem, 5vw, 3.5rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .committee-process__intro h2 {
+    margin-top: 0.8rem;
+    margin-bottom: 1rem;
+    font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+  }
+
+  .committee-process__intro p {
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+    line-height: 1.72;
+    color: var(--ink-soft);
+  }
+
+  .process-list {
+    display: grid;
+    gap: 0.85rem;
+    list-style: none;
+    margin: 0;
+  }
+
+  .process-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.2rem 1.25rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .process-step__num {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: #73400a;
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+
+  .process-step h3 {
+    margin-bottom: 0.3rem;
+    font-size: 1.03rem;
+    line-height: 1.35;
+  }
+
+  .process-step p {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  .committee-contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.1rem 1.35rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    border-radius: 26px;
+  }
+
+  .committee-contact__text {
+    flex: 1 1 20rem;
+    min-width: 0;
+  }
+
+  .committee-contact__text h2 {
+    margin-bottom: 0.35rem;
+    font-size: 1.25rem;
+  }
+
+  .committee-contact__text p {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  @media (max-width: 960px) {
+    .committee-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .committee-process {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .committee-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .committee-contact .btn {
+      width: 100%;
+    }
+  }
+</style>

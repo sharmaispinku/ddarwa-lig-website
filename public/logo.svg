@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="DDA RWA LIG Narela">
+  <rect width="48" height="48" rx="13" fill="#0d3c46"/>
+  <circle cx="36" cy="13" r="4.2" fill="#f09a2a"/>
+  <path d="M7 38V26.5c0-1.4 1.1-2.5 2.5-2.5h5c1.4 0 2.5 1.1 2.5 2.5V38" fill="#f8f4eb"/>
+  <path d="M18 38V18.5c0-1.4 1.1-2.5 2.5-2.5h9c1.4 0 2.5 1.1 2.5 2.5V38" fill="#fffdf9"/>
+  <path d="M33 38V29.5c0-1.4 1.1-2.5 2.5-2.5h3.5c1.1 0 2 .9 2 2V38" fill="#f8f4eb"/>
+  <rect x="22.5" y="29" width="5" height="9" rx="2.5" fill="#f09a2a"/>
+  <rect x="10.5" y="28" width="3" height="4" rx="1" fill="#166a73"/>
+  <rect x="10.5" y="34" width="3" height="4" rx="1" fill="#166a73"/>
+  <rect x="35.5" y="31.5" width="3" height="6.5" rx="1" fill="#166a73"/>
+  <rect x="7" y="38" width="34" height="2" rx="1" fill="#f09a2a"/>
+</svg>

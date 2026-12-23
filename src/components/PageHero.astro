@@ -1,0 +1,76 @@
+---
+import Icon from './Icon.astro';
+import T from './T.astro';
+
+interface Crumb {
+  en: string;
+  hi: string;
+  href?: string;
+}
+
+interface Props {
+  eyebrowEn: string;
+  eyebrowHi: string;
+  titleEn: string;
+  titleHi: string;
+  leadEn: string;
+  leadHi: string;
+  icon?: string;
+  crumbs?: Crumb[];
+}
+
+const { eyebrowEn, eyebrowHi, titleEn, titleHi, leadEn, leadHi, icon, crumbs = [] } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="container">
+    {
+      crumbs.length > 0 && (
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            {crumbs.map((crumb, index) => {
+              const isLast = index === crumbs.length - 1;
+              return (
+                <li>
+                  {crumb.href && !isLast ? (
+                    <a href={crumb.href}>
+                      <span class="lang-en" lang="en">{crumb.en}</span>
+                      <span class="lang-hi" lang="hi">{crumb.hi}</span>
+                    </a>
+                  ) : (
+                    <span aria-current="page">
+                      <span class="lang-en" lang="en">{crumb.en}</span>
+                      <span class="lang-hi" lang="hi">{crumb.hi}</span>
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
+      )
+    }
+
+    <div class="page-hero__inner">
+      <div class="page-hero__text">
+        <span class="eyebrow"><T en={eyebrowEn} hi={eyebrowHi} /></span>
+        <h1><T en={titleEn} hi={titleHi} titleMeta /></h1>
+        <p class="lead"><T en={leadEn} hi={leadHi} /></p>
+        <slot />
+      </div>
+      {
+        icon && (
+          <div class="page-hero__art" aria-hidden="true">
+            <Icon name={icon} size={60} strokeWidth={1.45} />
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .page-hero__text :global(.cluster) {
+    margin-top: 1.75rem;
+  }
+</style>

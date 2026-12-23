@@ -1,0 +1,641 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import T from '../components/T.astro';
+import { FAQ_CATEGORIES, faqs, type FaqCategory } from '../data/faqs';
+import { SITE } from '../data/site';
+import { url } from '../lib/url';
+
+const order: Array<'all' | FaqCategory> = ['all', 'about', 'notices', 'services', 'website'];
+const counts: Record<string, number> = { all: faqs.length };
+for (const key of ['about', 'notices', 'services', 'website'] as FaqCategory[]) {
+  counts[key] = faqs.filter((faq) => faq.category === key).length;
+}
+
+const filters = order.map((key) => ({
+  key,
+  en: key === 'all' ? 'All questions' : FAQ_CATEGORIES[key].en,
+  hi: key === 'all' ? 'सभी प्रश्न' : FAQ_CATEGORIES[key].hi,
+  count: counts[key] ?? 0,
+}));
+
+const categoryIcons: Record<FaqCategory, string> = {
+  about: 'users',
+  notices: 'bell',
+  services: 'home',
+  website: 'info',
+};
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: 'en-IN',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.qEn,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.aEn,
+    },
+  })),
+};
+
+const otherHelp = [
+  {
+    href: url('notices/'),
+    icon: 'bell',
+    titleEn: 'Notice board',
+    titleHi: 'सूचना पट्ट',
+    textEn: 'All notices and circulars in one place.',
+    textHi: 'सभी सूचनाएँ और परिपत्र एक ही स्थान पर।',
+  },
+  {
+    href: url('residents/'),
+    icon: 'book-open',
+    titleEn: 'Resident guide',
+    titleHi: 'निवासी गाइड',
+    textEn: 'House rules, maintenance and useful links.',
+    textHi: 'घर के नियम, रखरखाव और उपयोगी लिंक।',
+  },
+  {
+    href: url('residents/emergency-contacts/'),
+    icon: 'phone',
+    titleEn: 'Emergency contacts',
+    titleHi: 'आपातकालीन नंबर',
+    textEn: 'Helplines with one-tap calling.',
+    textHi: 'एक टैप में कॉल करने की सुविधा के साथ हेल्पलाइन।',
+  },
+];
+---
+
+<BaseLayout
+  title="Frequently asked questions"
+  description="Answers to common questions about the RWA, notices and meetings, resident services and using this website — DDA LIG Flats, Pocket-4, Narela."
+  jsonLd={faqJsonLd}
+>
+  <PageHero
+    eyebrowEn="Help & FAQs"
+    eyebrowHi="सहायता व सामान्य प्रश्न"
+    titleEn="Questions? We have answers."
+    titleHi="सवाल है? जवाब यहाँ हैं।"
+    leadEn="Quick, clear answers about the RWA, notices, meetings, services and using this website. Choose a topic or search below — switch to हिंदी anytime."
+    leadHi="आरडब्ल्यूए, सूचनाओं, बैठकों, सेवाओं और इस वेबसाइट के उपयोग के बारे में आसान जवाब। नीचे विषय चुनें या खोजें — कभी भी हिंदी में देखें।"
+    icon="message-circle"
+    crumbs={[
+      { en: 'Home', hi: 'मुख्य पृष्ठ', href: url('/') },
+      { en: 'FAQs', hi: 'सामान्य प्रश्न' },
+    ]}
+  />
+
+  <section class="section faq-section">
+    <div class="container">
+      <div class="faq-layout">
+        <div class="faq-main">
+          <div class="filter-bar" data-faq-filters>
+            <div class="filter-chips" role="group" aria-label="Filter questions by topic">
+              {
+                filters.map((filter) => (
+                  <button
+                    type="button"
+                    class="filter-chip"
+                    data-faq-filter={filter.key}
+                    aria-pressed={filter.key === 'all' ? 'true' : 'false'}
+                  >
+                    <span class="lang-en" lang="en">{filter.en}</span>
+                    <span class="lang-hi" lang="hi">{filter.hi}</span>
+                    <span class="filter-chip__count">{filter.count}</span>
+                  </button>
+                ))
+              }
+            </div>
+            <div class="filter-search">
+              <label class="sr-only" for="faq-search"><T en="Search questions" hi="प्रश्न खोजें" /></label>
+              <Icon name="search" size={18} />
+              <input
+                id="faq-search"
+                type="search"
+                placeholder="Search questions…"
+                autocomplete="off"
+                data-faq-search
+              />
+            </div>
+          </div>
+
+          <p class="filter-status" data-faq-status role="status" aria-live="polite">
+            Showing {faqs.length} questions
+          </p>
+
+          <div class="faq-list" data-faq-list>
+            {
+              faqs.map((faq) => (
+                <details class="faq-item" data-faq-item data-category={faq.category}>
+                  <summary class="faq-item__q">
+                    <span class="faq-item__icon" aria-hidden="true">
+                      <Icon name={categoryIcons[faq.category]} size={18} />
+                    </span>
+                    <span class="faq-item__qtext">
+                      <span class="lang-en" lang="en">{faq.qEn}</span>
+                      <span class="lang-hi" lang="hi">{faq.qHi}</span>
+                    </span>
+                    <span class="faq-item__toggle" aria-hidden="true">
+                      <Icon name="chevron-down" size={19} />
+                    </span>
+                  </summary>
+                  <div class="faq-item__a">
+                    <span class="lang-en" lang="en">{faq.aEn}</span>
+                    <span class="lang-hi" lang="hi">{faq.aHi}</span>
+                  </div>
+                </details>
+              ))
+            }
+          </div>
+
+          <div class="empty-state" data-faq-empty hidden>
+            <span class="icon-tile icon-tile--accent icon-tile--lg" aria-hidden="true">
+              <Icon name="search" size={28} />
+            </span>
+            <h2><T en="No questions match your search" hi="आपकी खोज से मेल खाता कोई प्रश्न नहीं" /></h2>
+            <p>
+              <T
+                en="Try a different word or clear the filters. You can also ask the RWA office directly."
+                hi="कोई दूसरा शब्द आज़माएँ या फ़िल्टर हटाएँ। आप सीधे आरडब्ल्यूए कार्यालय से भी पूछ सकते हैं।"
+              />
+            </p>
+            <button type="button" class="btn btn--outline" data-faq-reset>
+              <T en="Clear filters" hi="फ़िल्टर हटाएँ" />
+            </button>
+          </div>
+        </div>
+
+        <aside class="faq-side" aria-label="Other ways to find help">
+          <div class="faq-side__card">
+            <span class="faq-side__icon" aria-hidden="true"><Icon name="message-circle" size={22} /></span>
+            <h2><T en="Still have a question?" hi="फिर भी कोई सवाल है?" /></h2>
+            <p>
+              <T
+                en="If your question is not answered here, reach out to the RWA office. Official phone and email are being confirmed and will be added soon."
+                hi="यदि आपके प्रश्न का उत्तर यहाँ नहीं है, तो आरडब्ल्यूए कार्यालय से संपर्क करें। आधिकारिक फ़ोन और ईमेल की पुष्टि हो रही है और जल्द जोड़े जाएँगे।"
+              />
+            </p>
+            <address class="faq-side__address">
+              <Icon name="map-pin" size={16} />
+              <span>
+                {SITE.address.line1}, {SITE.address.line2}, {SITE.address.line3}
+              </span>
+            </address>
+            <a class="btn btn--primary faq-side__btn" href={url('contact/')}>
+              <T en="Go to contact page" hi="संपर्क पृष्ठ पर जाएँ" />
+              <Icon name="arrow-right" size={17} class="icon-arrow" />
+            </a>
+          </div>
+
+          <div class="faq-side__links">
+            <h2 class="faq-side__links-title"><T en="Popular pages" hi="लोकप्रिय पृष्ठ" /></h2>
+            <ul>
+              {
+                otherHelp.map((item) => (
+                  <li>
+                    <a href={item.href}>
+                      <span class="faq-side__link-icon" aria-hidden="true"><Icon name={item.icon} size={18} /></span>
+                      <span>
+                        <strong>
+                          <span class="lang-en" lang="en">{item.titleEn}</span>
+                          <span class="lang-hi" lang="hi">{item.titleHi}</span>
+                        </strong>
+                        <small>
+                          <span class="lang-en" lang="en">{item.textEn}</span>
+                          <span class="lang-hi" lang="hi">{item.textHi}</span>
+                        </small>
+                      </span>
+                      <Icon name="chevron-right" size={17} />
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrowEn="Emergency?"
+    eyebrowHi="आपातकाल?"
+    titleEn="For urgent danger, call 112 — don't wait."
+    titleHi="तत्काल खतरे में 112 पर कॉल करें — देर न करें।"
+    textEn="Police, fire and ambulance emergencies are handled through the national emergency number, free of cost, 24 hours a day."
+    textHi="पुलिस, फायर और एम्बुलेंस आपात स्थितियाँ राष्ट्रीय आपातकालीन नंबर से निःशुल्क, 24 घंटे संभाली जाती हैं।"
+    primaryHref={url('residents/emergency-contacts/')}
+    primaryEn="Emergency contacts"
+    primaryHi="आपातकालीन नंबर"
+    primaryIcon="phone"
+    secondaryHref="tel:112"
+    secondaryEn="Call 112 now"
+    secondaryHi="अभी 112 पर कॉल करें"
+  />
+</BaseLayout>
+
+<script>
+  import { initFaqFilters } from '../scripts/faq';
+  initFaqFilters();
+</script>
+
+<style>
+  .faq-section {
+    padding-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .faq-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.75fr);
+    gap: clamp(1.5rem, 3.5vw, 2.75rem);
+    align-items: start;
+  }
+
+  .faq-main {
+    min-width: 0;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem 1.5rem;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--paper);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.52rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 0.86rem;
+    font-weight: 650;
+    line-height: 1.3;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .filter-chip:hover {
+    border-color: var(--teal-600);
+    color: var(--teal-900);
+    background: var(--teal-50);
+  }
+
+  .filter-chip[aria-pressed='true'] {
+    background: var(--teal-800);
+    border-color: var(--teal-800);
+    color: #fff;
+  }
+
+  .filter-chip__count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.4rem;
+    height: 1.4rem;
+    padding-inline: 0.3rem;
+    border-radius: var(--radius-pill);
+    background: rgba(13, 60, 70, 0.08);
+    font-size: 0.7rem;
+    font-weight: 760;
+    line-height: 1;
+    color: inherit;
+  }
+
+  .filter-chip[aria-pressed='true'] .filter-chip__count {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .filter-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1 1 14rem;
+    max-width: 21rem;
+  }
+
+  .filter-search :global(svg) {
+    position: absolute;
+    left: 0.85rem;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .filter-search input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.9rem 0.55rem 2.5rem;
+    border: 1.5px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    background: #fff;
+    font-size: 0.92rem;
+    color: var(--ink);
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .filter-search input::placeholder {
+    color: #72827c;
+  }
+
+  .filter-search input:focus {
+    outline: none;
+    border-color: var(--teal-600);
+    box-shadow: 0 0 0 3px rgba(22, 106, 115, 0.16);
+  }
+
+  .filter-status {
+    margin: 0.85rem 0 1rem;
+    padding-inline: 0.25rem;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+
+  .faq-list {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .faq-item {
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--paper);
+    box-shadow: var(--shadow-sm);
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .faq-item[open] {
+    border-color: rgba(22, 106, 115, 0.38);
+    box-shadow: var(--shadow-md);
+  }
+
+  .faq-item__q {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1rem 1.1rem;
+    list-style: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--teal-900);
+    border-radius: 20px;
+  }
+
+  .faq-item__q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item__q:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: -3px;
+  }
+
+  .faq-item__icon {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 11px;
+    background: var(--teal-50);
+    color: var(--teal-700);
+  }
+
+  .faq-item[open] .faq-item__icon {
+    background: var(--teal-800);
+    color: #ffd08a;
+  }
+
+  .faq-item__qtext {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .faq-item__toggle {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--teal-800);
+    transition:
+      transform 0.25s var(--ease),
+      background-color 0.2s ease;
+  }
+
+  .faq-item[open] .faq-item__toggle {
+    transform: rotate(180deg);
+    background: var(--accent-soft);
+    color: #73400a;
+  }
+
+  .faq-item__a {
+    padding: 0 1.15rem 1.2rem 4.25rem;
+    font-size: 0.94rem;
+    line-height: 1.72;
+    color: var(--ink-soft);
+  }
+
+  .faq-side {
+    position: sticky;
+    top: calc(var(--header-h) + 1.25rem);
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .faq-side__card {
+    padding: 1.5rem 1.4rem;
+    border-radius: 26px;
+    background:
+      radial-gradient(20rem 14rem at 100% 0%, rgba(240, 154, 42, 0.28), transparent 68%),
+      var(--teal-900);
+    color: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 28px 50px -34px rgba(10, 48, 56, 0.9);
+  }
+
+  .faq-side__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    margin-bottom: 0.9rem;
+    border-radius: 14px;
+    background: var(--accent);
+    color: var(--teal-950);
+  }
+
+  .faq-side__card h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.28rem;
+    color: #fff;
+  }
+
+  .faq-side__card p {
+    font-size: 0.9rem;
+    line-height: 1.68;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .faq-side__address {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-top: 0.95rem;
+    padding: 0.7rem 0.8rem;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.07);
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.86);
+  }
+
+  .faq-side__address :global(svg) {
+    flex: none;
+    margin-top: 0.15rem;
+    color: #ffd08a;
+  }
+
+  .faq-side__btn {
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .faq-side__links {
+    padding: 1.3rem 1.15rem 1.1rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .faq-side__links-title {
+    margin-bottom: 0.6rem;
+    padding-inline: 0.3rem;
+    font-size: 1.02rem;
+  }
+
+  .faq-side__links ul {
+    display: grid;
+    gap: 0.15rem;
+    list-style: none;
+    margin: 0;
+  }
+
+  .faq-side__links a {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.6rem 0.4rem;
+    border-radius: 14px;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+  }
+
+  .faq-side__links a:hover {
+    background: var(--teal-50);
+  }
+
+  .faq-side__link-icon {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+  }
+
+  .faq-side__links a > span:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .faq-side__links strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 720;
+    line-height: 1.35;
+    color: var(--teal-900);
+  }
+
+  .faq-side__links small {
+    display: block;
+    margin-top: 0.1rem;
+    font-size: 0.76rem;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  .faq-side__links a > :global(svg) {
+    flex: none;
+    color: var(--muted);
+  }
+
+  @media (max-width: 960px) {
+    .faq-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .faq-side {
+      position: static;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .faq-side {
+      grid-template-columns: 1fr;
+    }
+
+    .filter-bar {
+      padding: 0.8rem;
+      border-radius: 18px;
+    }
+
+    .filter-search {
+      max-width: none;
+      flex-basis: 100%;
+    }
+
+    .faq-item__q {
+      padding: 0.9rem 0.9rem;
+      gap: 0.65rem;
+      font-size: 0.95rem;
+    }
+
+    .faq-item__a {
+      padding: 0 1rem 1.1rem 1rem;
+      font-size: 0.92rem;
+    }
+  }
+</style>

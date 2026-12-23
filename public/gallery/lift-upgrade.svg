@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img">
+<defs>
+<linearGradient id="lu-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf7ef" stop-opacity="1"/><stop offset="1" stop-color="#e9f3f0" stop-opacity="1"/></linearGradient>
+<linearGradient id="lu-inside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3d6" stop-opacity="1"/><stop offset="1" stop-color="#ffcf85" stop-opacity="1"/></linearGradient>
+<linearGradient id="lu-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6efee" stop-opacity="1"/><stop offset="1" stop-color="#b7c8c7" stop-opacity="1"/></linearGradient>
+</defs>
+
+  <rect width="800" height="600" fill="url(#lu-bg)"/>
+  <circle cx="128" cy="108" r="110" fill="#ffe6c4" opacity="0.55"/>
+  <circle cx="716" cy="470" r="150" fill="#d9eeec" opacity="0.8"/>
+  <rect y="512" width="800" height="88" fill="#dfe9e6"/>
+  <rect y="512" width="800" height="8" fill="#cbd9d6"/>
+  <!-- building -->
+  <g transform="translate(300 40)">
+    <rect x="0" y="0" width="404" height="496" rx="20" fill="#10505c"/>
+    <rect x="0" y="0" width="404" height="34" rx="20" fill="#0d3c46"/>
+    <rect x="0" y="20" width="404" height="20" fill="#0d3c46"/>
+    <!-- side windows -->
+    <g><rect x="28" y="70" width="64" height="72" rx="9" fill="#0b3039"/><rect x="34" y="76" width="52" height="60" rx="6" fill="#ffe1a0" opacity="0.92"/><rect x="55" y="76" width="5" height="60" fill="#0b3039" opacity="0.5"/></g><g><rect x="114" y="70" width="64" height="72" rx="9" fill="#0b3039"/><rect x="120" y="76" width="52" height="60" rx="6" fill="#1d5a66" opacity="0.92"/><rect x="141" y="76" width="5" height="60" fill="#0b3039" opacity="0.5"/></g><g><rect x="28" y="172" width="64" height="72" rx="9" fill="#0b3039"/><rect x="34" y="178" width="52" height="60" rx="6" fill="#1d5a66" opacity="0.92"/><rect x="55" y="178" width="5" height="60" fill="#0b3039" opacity="0.5"/></g><g><rect x="114" y="172" width="64" height="72" rx="9" fill="#0b3039"/><rect x="120" y="178" width="52" height="60" rx="6" fill="#1d5a66" opacity="0.92"/><rect x="141" y="178" width="5" height="60" fill="#0b3039" opacity="0.5"/></g><g><rect x="28" y="274" width="64" height="72" rx="9" fill="#0b3039"/><rect x="34" y="280" width="52" height="60" rx="6" fill="#1d5a66" opacity="0.92"/><rect x="55" y="280" width="5" height="60" fill="#0b3039" opacity="0.5"/></g><g><rect x="114" y="274" width="64" height="72" rx="9" fill="#0b3039"/><rect x="120" y="280" width="52" height="60" rx="6" fill="#ffe1a0" opacity="0.92"/><rect x="141" y="280" width="5" height="60" fill="#0b3039" opacity="0.5"/></g><g><rect x="28" y="376" width="64" height="72" rx="9" fill="#0b3039"/><rect x="34" y="382" width="52" height="60" rx="6" fill="#ffe1a0" opacity="0.92"/><rect x="55" y="382" width="5" height="60" fill="#0b3039" opacity="0.5"/></g><g><rect x="114" y="376" width="64" height="72" rx="9" fill="#0b3039"/><rect x="120" y="382" width="52" height="60" rx="6" fill="#1d5a66" opacity="0.92"/><rect x="141" y="382" width="5" height="60" fill="#0b3039" opacity="0.5"/></g>
+    <g><rect x="322" y="70" width="64" height="72" rx="9" fill="#0b3039"/><rect x="328" y="76" width="52" height="60" rx="6" fill="#1d5a66" opacity="0.92"/><rect x="349" y="76" width="5" height="60" fill="#0b3039" opacity="0.5"/></g><g><rect x="322" y="172" width="64" height="72" rx="9" fill="#0b3039"/><rect x="328" y="178" width="52" height="60" rx="6" fill="#ffd58a" opacity="0.92"/><rect x="349" y="178" width="5" height="60" fill="#0b3039" opacity="0.5"/></g><g><rect x="322" y="274" width="64" height="72" rx="9" fill="#0b3039"/><rect x="328" y="280" width="52" height="60" rx="6" fill="#1d5a66" opacity="0.92"/><rect x="349" y="280" width="5" height="60" fill="#0b3039" opacity="0.5"/></g><g><rect x="322" y="376" width="64" height="72" rx="9" fill="#0b3039"/><rect x="328" y="382" width="52" height="60" rx="6" fill="#ffd58a" opacity="0.92"/><rect x="349" y="382" width="5" height="60" fill="#0b3039" opacity="0.5"/></g>
+    <!-- lift shaft frame -->
+    <rect x="140" y="52" width="124" height="420" rx="12" fill="#0b2f39"/>
+    <!-- indicator panel -->
+    <rect x="168" y="64" width="68" height="30" rx="8" fill="#08252c"/>
+    <path d="M186 84 l8 -12 l8 12 Z" fill="#ffd08a"/>
+    <rect x="208" y="74" width="16" height="10" rx="3" fill="#ffd08a" opacity="0.8"/>
+    <!-- open doors: warm interior -->
+    <rect x="152" y="104" width="100" height="368" rx="6" fill="url(#lu-inside)"/>
+    <!-- interior walls / handrail -->
+    <rect x="152" y="104" width="100" height="26" fill="#ffe1a0"/>
+    <rect x="166" y="268" width="72" height="8" rx="4" fill="#c9770f" opacity="0.6"/>
+    <rect x="152" y="420" width="100" height="52" fill="#e8b56a" opacity="0.55"/>
+    <!-- left door leaf (slid open) -->
+    <rect x="118" y="100" width="38" height="376" rx="5" fill="url(#lu-metal)"/>
+    <rect x="118" y="100" width="38" height="376" rx="5" fill="none" stroke="#8fa5a3" stroke-width="3"/>
+    <rect x="146" y="272" width="6" height="36" rx="3" fill="#10505c"/>
+    <!-- right door leaf -->
+    <rect x="248" y="100" width="38" height="376" rx="5" fill="url(#lu-metal)"/>
+    <rect x="248" y="100" width="38" height="376" rx="5" fill="none" stroke="#8fa5a3" stroke-width="3"/>
+    <rect x="252" y="272" width="6" height="36" rx="3" fill="#10505c"/>
+    <!-- glow spilling out -->
+    <path d="M152 476 L252 476 L322 556 L82 556 Z" fill="#ffe1a0" opacity="0.38"/>
+    <!-- inside: happy resident -->
+    <g transform="translate(202 386) scale(0.72)">
+      <path d="M-28 116 Q-28 34 0 34 Q28 34 28 116 Z" fill="#166a73"/>
+      <circle cx="0" cy="4" r="25" fill="#cf9668"/>
+      <path d="M-24 0 Q-22 -28 0 -28 Q22 -28 24 0 Q14 -12 0 -12 Q-14 -12 -24 0 Z" fill="#2b2320"/>
+      <circle cx="-8" cy="2" r="2.8" fill="#2b2320"/><circle cx="8" cy="2" r="2.8" fill="#2b2320"/>
+      <path d="M-7 13 Q0 19 7 13" stroke="#2b2320" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- floor edge -->
+    <rect x="104" y="476" width="196" height="14" rx="7" fill="#0b2f39"/>
+    <rect x="120" y="490" width="164" height="10" rx="5" fill="#f09a2a"/>
+  </g>
+  <!-- maintenance tools: left-bottom -->
+  <g transform="translate(118 476)">
+    <!-- toolbox -->
+    <rect x="-74" y="-28" width="148" height="92" rx="14" fill="#cf463c"/>
+    <rect x="-74" y="-4" width="148" height="18" fill="#a9342b"/>
+    <rect x="-30" y="-50" width="60" height="26" rx="10" fill="none" stroke="#0d3c46" stroke-width="10"/>
+    <rect x="-12" y="-8" width="24" height="20" rx="5" fill="#ffd08a"/>
+    <!-- wrench across the top -->
+    <g transform="translate(58 -46) rotate(24)">
+      <rect x="-8" y="-46" width="16" height="86" rx="8" fill="#9fb3b1"/>
+      <path d="M-16 -46 L-16 -70 L-6 -60 L6 -60 L16 -70 L16 -46 Z" fill="#9fb3b1"/>
+      <circle cx="0" cy="36" r="13" fill="#9fb3b1"/>
+      <circle cx="0" cy="36" r="5.5" fill="#f8f4eb"/>
+    </g>
+  </g>
+  <!-- checklist clipboard -->
+  <g transform="translate(694 250) rotate(6)">
+    <rect x="-56" y="-72" width="112" height="148" rx="12" fill="#9a6238"/>
+    <rect x="-44" y="-56" width="88" height="122" rx="6" fill="#ffffff"/>
+    <rect x="-20" y="-84" width="40" height="22" rx="7" fill="#9fb3b1"/>
+    <circle cx="-28" cy="-30" r="8" fill="#2f8a5e"/><path d="M-32 -30 l3 3 l6 -7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-12" y="-34" width="44" height="7" rx="3.5" fill="#b9c9c5"/>
+    <circle cx="-28" cy="0" r="8" fill="#2f8a5e"/><path d="M-32 0 l3 3 l6 -7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-12" y="-4" width="36" height="7" rx="3.5" fill="#b9c9c5"/>
+    <circle cx="-28" cy="30" r="8" fill="none" stroke="#f09a2a" stroke-width="3"/>
+    <rect x="-12" y="26" width="40" height="7" rx="3.5" fill="#b9c9c5"/>
+  </g>
+  <!-- safety cone -->
+  <g transform="translate(112 552)">
+    <ellipse cx="0" cy="26" rx="52" ry="12" fill="#0d3c46" opacity="0.16"/>
+    <path d="M-34 22 L-8 -58 L8 -58 L34 22 Z" fill="#f09a2a"/>
+    <path d="M-22 -10 L22 -10 L26 2 L-26 2 Z" fill="#fff7e8"/>
+    <rect x="-42" y="22" width="84" height="14" rx="7" fill="#c9770f"/>
+  </g>
+  <!-- sparkles -->
+  <g fill="#ffd08a">
+    <path d="M672 118 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6 l14 -6 Z"/>
+    <path d="M242 180 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 Z" opacity="0.8"/>
+  </g>
+  
+</svg>

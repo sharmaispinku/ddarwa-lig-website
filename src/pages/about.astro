@@ -1,0 +1,541 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import T from '../components/T.astro';
+import { SITE } from '../data/site';
+import { url } from '../lib/url';
+
+const roles = [
+  {
+    icon: 'users',
+    titleEn: 'Represent residents',
+    titleHi: 'निवासियों का प्रतिनिधित्व',
+    textEn:
+      "Places residents' common concerns before DDA and local authorities and follows up on civic issues.",
+    textHi:
+      'निवासियों की साझा समस्याओं को डीडीए और स्थानीय प्राधिकरणों के समक्ष रखते हैं और नागरिक मुद्दों पर पीछा करते हैं।',
+  },
+  {
+    icon: 'building',
+    titleEn: 'Care for common areas',
+    titleHi: 'साझा क्षेत्रों का रखरखाव',
+    textEn:
+      'Oversees the upkeep, repair and improvement of shared spaces such as staircases, parks, street lights and community facilities.',
+    textHi:
+      'सीढ़ियों, पार्कों, स्ट्रीट लाइटों और सामुदायिक सुविधाओं जैसे साझा क्षेत्रों की देखरेख, मरम्मत और सुधार की जिम्मेदारी।',
+  },
+  {
+    icon: 'megaphone',
+    titleEn: 'Keep residents informed',
+    titleHi: 'निवासियों को जानकारी देना',
+    textEn:
+      'Shares notices, meeting decisions and financial summaries so that every household knows what is happening.',
+    textHi:
+      'सूचनाएँ, बैठकों के निर्णय और वित्तीय सारांश साझा करते हैं ताकि हर परिवार को पता रहे कि क्या हो रहा है।',
+  },
+  {
+    icon: 'book-open',
+    titleEn: 'Plan and account for funds',
+    titleHi: 'योजना और लेखा',
+    textEn:
+      'Prepares budgets for maintenance and works, and presents the accounts before the General Body.',
+    textHi:
+      'रखरखाव और कार्यों के लिए बजट तैयार करते हैं और महासभा के समक्ष लेखा-जोखा प्रस्तुत करते हैं।',
+  },
+];
+
+const phases = [
+  {
+    tagEn: 'Now · Phase 1',
+    tagHi: 'अभी · चरण 1',
+    titleEn: 'Public website and archive',
+    titleHi: 'सार्वजनिक वेबसाइट और संग्रह',
+    status: 'active',
+    items: [
+      { en: 'Notices, circulars and meeting minutes archive', hi: 'सूचनाएँ, परिपत्र और बैठकों के विवरण का संग्रह' },
+      { en: 'Committee, emergency contacts and resident guide', hi: 'कार्यकारिणी, आपातकालीन नंबर और निवासी गाइड' },
+      { en: 'Gallery, FAQs, search and Hindi–English switch', hi: 'गैलरी, सामान्य प्रश्न, खोज और हिंदी–अंग्रेज़ी विकल्प' },
+    ],
+  },
+  {
+    tagEn: 'Planned · Phase 2',
+    tagHi: 'प्रस्तावित · चरण 2',
+    titleEn: 'Resident services',
+    titleHi: 'निवासी सेवाएँ',
+    status: 'planned',
+    items: [
+      { en: 'Online complaint registration with status lookup', hi: 'स्थिति देखने की सुविधा के साथ ऑनलाइन शिकायत पंजीकरण' },
+      { en: 'Community hall and grounds booking', hi: 'सामुदायिक भवन और मैदान की बुकिंग' },
+      { en: 'Optional email newsletter', hi: 'वैकल्पिक ईमेल न्यूज़लेटर' },
+    ],
+  },
+  {
+    tagEn: 'Future · Phase 3',
+    tagHi: 'भविष्य · चरण 3',
+    titleEn: 'On-demand additions',
+    titleHi: 'आवश्यकता पर आगे के चरण',
+    status: 'future',
+    items: [
+      { en: 'Resident login with verified access', hi: 'सत्यापित पहुँच के साथ निवासी लॉगिन' },
+      { en: 'Online maintenance payment, if approved', hi: 'मंजूरी मिलने पर ऑनलाइन रखरखाव भुगतान' },
+      { en: 'Asset register, resolutions and offline PWA access', hi: 'संपत्ति रजिस्टर, प्रस्ताव और ऑफ़लाइन पीडब्ल्यूए पहुँच' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="About the RWA"
+  description="About the Residents' Welfare Association of DDA LIG Flats, Pocket-4, Sector G7/G8, Narela, Delhi 110040 — its role, the community it serves and the phased website project."
+>
+  <PageHero
+    eyebrowEn="About the RWA"
+    eyebrowHi="आरडब्ल्यूए के बारे में"
+    titleEn="Rooted in Pocket-4, here for every resident."
+    titleHi="पॉकेट-4 से जुड़ा, हर निवासी के लिए।"
+    leadEn="The Residents' Welfare Association (RWA) of DDA LIG Flats, Pocket-4, Sector G7/G8, Narela, is the collective voice of residents — and this website is its digital notice board and record keeper."
+    leadHi="डीडीए एलआईजी फ्लैट्स, पॉकेट-4, सेक्टर जी7/जी8, नरेला की निवासी कल्याण समिति (आरडब्ल्यूए) निवासियों की सामूहिक आवाज़ है — और यह वेबसाइट उसका डिजिटल सूचना पट्ट और अभिलेखागार है।"
+    icon="users"
+    crumbs={[
+      { en: 'Home', hi: 'मुख्य पृष्ठ', href: url('/') },
+      { en: 'About the RWA', hi: 'आरडब्ल्यूए के बारे में' },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container about-grid">
+      <div class="about-copy">
+        <span class="eyebrow"><T en="Who we are" hi="हम कौन हैं" /></span>
+        <h2><T en="A residents' body for DDA LIG flats in Narela." hi="नरेला के डीडीए एलआईजी फ्लैट्स के निवासियों की संस्था।" /></h2>
+        <p>
+          <T
+            en="The Residents' Welfare Association (RWA) represents households living in the DDA LIG flats of Pocket-4, Sector G7/G8, Narela, Delhi – 110040. It is the platform through which residents raise common concerns, participate in decisions and stay informed about the upkeep of their neighbourhood."
+            hi="निवासी कल्याण समिति (आरडब्ल्यूए) पॉकेट-4, सेक्टर जी7/जी8, नरेला, दिल्ली – 110040 के डीडीए एलआईजी फ्लैट्स में रहने वाले परिवारों का प्रतिनिधित्व करती है। यह वह मंच है जहाँ निवासी साझा समस्याएँ उठाते हैं, निर्णयों में भाग लेते हैं और अपने मोहल्ले के रखरखाव की जानकारी रखते हैं।"
+          />
+        </p>
+        <p>
+          <T
+            en="Decisions in the RWA are taken through the Executive Committee and the General Body. The committee manages day-to-day coordination, while major decisions, accounts and works are placed before the general body of residents."
+            hi="आरडब्ल्यूए में निर्णय कार्यकारिणी समिति और महासभा के माध्यम से लिए जाते हैं। समिति दैनिक समन्वय संभालती है, जबकि प्रमुख निर्णय, लेखा और कार्य निवासियों की महासभा के समक्ष रखे जाते हैं।"
+          />
+        </p>
+        <p>
+          <T
+            en="This website is being built as a permanent, transparent communication channel — so that notices are never lost, past decisions remain accessible, and residents who work or live away from home can stay connected."
+            hi="यह वेबसाइट एक स्थायी और पारदर्शी संवाद माध्यम के रूप में तैयार की जा रही है — ताकि सूचनाएँ कभी खोएँ नहीं, पुराने निर्णय सुलभ रहें और कामकाजी या बाहर रहने वाले निवासी भी जुड़े रह सकें।"
+          />
+        </p>
+
+        <div class="about-quote">
+          <Icon name="heart" size={20} />
+          <p>
+            <T
+              en="Our goal is simple: every resident should know what the RWA is doing, how to get help, and how to take part."
+              hi="हमारा उद्देश्य सरल है: हर निवासी को पता हो कि आरडब्ल्यूए क्या कर रही है, मदद कैसे लें और कैसे भागीदार बनें।"
+            />
+          </p>
+        </div>
+      </div>
+
+      <aside class="about-facts card">
+        <h2 class="about-facts__title"><T en="At a glance" hi="एक नज़र में" /></h2>
+        <dl class="about-facts__list">
+          <div>
+            <dt><T en="Location" hi="स्थान" /></dt>
+            <dd>
+              <span class="lang-en" lang="en">Pocket-4, Sector G7/G8, Narela, Delhi – 110040</span>
+              <span class="lang-hi" lang="hi">पॉकेट-4, सेक्टर जी7/जी8, नरेला, दिल्ली – 110040</span>
+            </dd>
+          </div>
+          <div>
+            <dt><T en="Housing" hi="आवास" /></dt>
+            <dd><T en="DDA LIG flats" hi="डीडीए एलआईजी फ्लैट्स" /></dd>
+          </div>
+          <div>
+            <dt><T en="Households" hi="परिवार" /></dt>
+            <dd>
+              <span class="lang-en" lang="en">Approx. 250–400 <small>(to be confirmed with RWA records)</small></span>
+              <span class="lang-hi" lang="hi">लगभग 250–400 <small>(आरडब्ल्यूए अभिलेखों से पुष्टि होना बाकी)</small></span>
+            </dd>
+          </div>
+          <div>
+            <dt><T en="Languages" hi="भाषाएँ" /></dt>
+            <dd><T en="Hindi & English" hi="हिंदी और अंग्रेज़ी" /></dd>
+          </div>
+          <div>
+            <dt><T en="Website status" hi="वेबसाइट की स्थिति" /></dt>
+            <dd><span class="badge badge--works"><T en="Preview build" hi="प्रीव्यू संस्करण" /></span></dd>
+          </div>
+        </dl>
+        <a class="btn btn--primary about-facts__btn" href={url('committee/')}>
+          <T en="Meet the committee" hi="कार्यकारिणी देखें" />
+          <Icon name="arrow-right" size={17} class="icon-arrow" />
+        </a>
+        <a class="btn btn--outline about-facts__btn" href={url('contact/')}>
+          <Icon name="mail" size={17} />
+          <T en="Contact the RWA" hi="आरडब्ल्यूए से संपर्क करें" />
+        </a>
+        <p class="about-facts__note">
+          <T
+            en={`${SITE.legalName}. Official contact details will be published once confirmed.`}
+            hi="आधिकारिक संपर्क विवरण की पुष्टि होने पर प्रकाशित किया जाएगा।"
+          />
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <div class="section-head__text">
+          <span class="eyebrow eyebrow--plain"><T en="What the RWA does" hi="आरडब्ल्यूए क्या करती है" /></span>
+          <h2><T en="Working for the neighbourhood, every day." hi="हर दिन मोहल्ले के लिए काम।" /></h2>
+          <p class="lead">
+            <T
+              en="The RWA's work touches everyday life in Pocket-4 — from keeping common areas usable to making sure residents' voices are heard."
+              hi="आरडब्ल्यूए का काम पॉकेट-4 के रोज़मर्रा के जीवन से जुड़ा है — साझा क्षेत्रों को उपयोग योग्य रखने से लेकर निवासियों की आवाज़ सुनिश्चित करने तक।"
+            />
+          </p>
+        </div>
+      </div>
+
+      <div class="auto-grid roles-grid">
+        {
+          roles.map((role) => (
+            <article class="role-card">
+              <span class="icon-tile icon-tile--accent" aria-hidden="true"><Icon name={role.icon} size={22} /></span>
+              <h3>
+                <span class="lang-en" lang="en">{role.titleEn}</span>
+                <span class="lang-hi" lang="hi">{role.titleHi}</span>
+              </h3>
+              <p>
+                <span class="lang-en" lang="en">{role.textEn}</span>
+                <span class="lang-hi" lang="hi">{role.textHi}</span>
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <span class="eyebrow"><T en="The website project" hi="वेबसाइट परियोजना" /></span>
+          <h2><T en="Built in phases, with the RWA in charge." hi="चरणों में निर्माण, आरडब्ल्यूए के मार्गदर्शन में।" /></h2>
+          <p class="lead">
+            <T
+              en="The website follows the project plan approved for the RWA. Phase 1 focuses on reliable public information. Online services will be added only after the RWA approves them."
+              hi="यह वेबसाइट आरडब्ल्यूए के लिए बनाई गई परियोजना योजना के अनुसार है। चरण 1 का ध्यान भरोसेमंद सार्वजनिक जानकारी पर है। ऑनलाइन सेवाएँ आरडब्ल्यूए की मंजूरी के बाद ही जोड़ी जाएँगी।"
+            />
+          </p>
+        </div>
+      </div>
+
+      <div class="phase-grid">
+        {
+          phases.map((phase) => (
+            <article class:list={['phase-card', `phase-card--${phase.status}`]}>
+              <span class="phase-card__tag">
+                <span class="lang-en" lang="en">{phase.tagEn}</span>
+                <span class="lang-hi" lang="hi">{phase.tagHi}</span>
+              </span>
+              <h3>
+                <span class="lang-en" lang="en">{phase.titleEn}</span>
+                <span class="lang-hi" lang="hi">{phase.titleHi}</span>
+              </h3>
+              <ul>
+                {phase.items.map((item) => (
+                  <li>
+                    <Icon name={phase.status === 'active' ? 'check' : 'clock'} size={16} />
+                    <span>
+                      <span class="lang-en" lang="en">{item.en}</span>
+                      <span class="lang-hi" lang="hi">{item.hi}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="callout callout--info about-plan-note">
+        <Icon name="info" size={19} />
+        <p>
+          <T
+            en="This is a preview build. All notices, minutes, committee details and photographs currently shown are placeholders until verified content is supplied by the RWA. No complaints, bookings or payments are accepted through this website."
+            hi="यह एक प्रीव्यू संस्करण है। वर्तमान में दिखाई गई सभी सूचनाएँ, कार्यवृत्त, कार्यकारिणी विवरण और तस्वीरें तब तक स्थानधारक हैं जब तक आरडब्ल्यूए सत्यापित सामग्री नहीं देती। इस वेबसाइट से कोई शिकायत, बुकिंग या भुगतान स्वीकार नहीं किया जाता।"
+          />
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrowEn="Be part of it"
+    eyebrowHi="इसका हिस्सा बनें"
+    titleEn="A community is strongest when everyone takes part."
+    titleHi="समुदाय तब सबसे मज़बूत होता है जब सब भाग लें।"
+    textEn="Have a suggestion, a skill to volunteer or a question about the RWA? The committee would like to hear from you."
+    textHi="कोई सुझाव, स्वयंसेवा का कौशल या आरडब्ल्यूए से जुड़ा सवाल है? समिति आपकी बात सुनना चाहेगी।"
+    primaryHref={url('contact/')}
+    primaryEn="Get in touch"
+    primaryHi="संपर्क करें"
+    secondaryHref={url('committee/')}
+    secondaryEn="View committee roles"
+    secondaryHi="कार्यकारिणी के पद देखें"
+  />
+</BaseLayout>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .about-copy h2 {
+    margin-top: 0.8rem;
+    margin-bottom: 1.25rem;
+    font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  }
+
+  .about-copy p {
+    margin-bottom: 1.05rem;
+    font-size: 1.02rem;
+    line-height: 1.78;
+    color: var(--ink-soft);
+  }
+
+  .about-quote {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    margin-top: 1.65rem;
+    padding: 1.15rem 1.25rem;
+    border-left: 4px solid var(--accent);
+    border-radius: 0 16px 16px 0;
+    background: var(--accent-soft);
+    color: #563812;
+  }
+
+  .about-quote :global(svg) {
+    flex: none;
+    margin-top: 0.2rem;
+    color: var(--accent-strong);
+  }
+
+  .about-quote p {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.65;
+    color: #4c3313;
+  }
+
+  .about-facts {
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+    padding: clamp(1.35rem, 2.8vw, 1.9rem);
+    border-radius: 26px;
+  }
+
+  .about-facts__title {
+    margin-bottom: 0.9rem;
+    font-size: 1.2rem;
+  }
+
+  .about-facts__list {
+    display: grid;
+    margin: 0 0 1.25rem;
+  }
+
+  .about-facts__list > div {
+    display: grid;
+    gap: 0.2rem;
+    padding-block: 0.72rem;
+    border-bottom: 1px solid rgba(13, 60, 70, 0.08);
+  }
+
+  .about-facts__list > div:first-child {
+    padding-top: 0;
+  }
+
+  .about-facts__list dt {
+    font-size: 0.72rem;
+    font-weight: 760;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .about-facts__list dd {
+    margin: 0;
+    font-size: 0.93rem;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--teal-900);
+  }
+
+  .about-facts__list dd small {
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .about-facts__btn {
+    width: 100%;
+    margin-top: 0.55rem;
+  }
+
+  .about-facts__note {
+    margin-top: 1rem;
+    font-size: 0.78rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .roles-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .role-card {
+    padding: 1.5rem 1.35rem;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--paper);
+    box-shadow: var(--shadow-sm);
+    transition:
+      transform 0.25s var(--ease),
+      box-shadow 0.25s var(--ease);
+  }
+
+  .role-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .role-card h3 {
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    font-size: 1.08rem;
+  }
+
+  .role-card p {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  .phase-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2.2vw, 1.5rem);
+  }
+
+  .phase-card {
+    position: relative;
+    padding: 1.55rem 1.45rem;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--paper);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .phase-card--active {
+    border-color: rgba(22, 106, 115, 0.35);
+    box-shadow:
+      0 0 0 3px rgba(22, 106, 115, 0.07),
+      var(--shadow-md);
+  }
+
+  .phase-card__tag {
+    display: inline-flex;
+    padding: 0.3rem 0.7rem;
+    border-radius: var(--radius-pill);
+    background: var(--cream);
+    color: var(--ink-soft);
+    font-size: 0.72rem;
+    font-weight: 760;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.35;
+  }
+
+  .phase-card--active .phase-card__tag {
+    background: var(--teal-800);
+    color: #fff;
+  }
+
+  .phase-card--planned .phase-card__tag {
+    background: var(--accent-soft);
+    color: #7a4306;
+  }
+
+  .phase-card h3 {
+    margin-top: 0.9rem;
+    margin-bottom: 0.85rem;
+    font-size: 1.22rem;
+  }
+
+  .phase-card ul {
+    display: grid;
+    gap: 0.55rem;
+    list-style: none;
+    margin: 0;
+  }
+
+  .phase-card li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  .phase-card li :global(svg) {
+    flex: none;
+    margin-top: 0.25rem;
+    color: var(--teal-600);
+  }
+
+  .phase-card--planned li svg,
+  .phase-card--future li :global(svg) {
+    color: var(--muted);
+  }
+
+  .about-plan-note {
+    margin-top: 1.75rem;
+  }
+
+  @media (max-width: 980px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-facts {
+      position: static;
+    }
+
+    .roles-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .phase-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .roles-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

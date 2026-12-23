@@ -1,0 +1,560 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import T from '../../components/T.astro';
+import { SITE } from '../../data/site';
+import { url } from '../../lib/url';
+
+const guideSections = [
+  {
+    id: 'house-rules',
+    icon: 'home',
+    titleEn: 'House rules & common areas',
+    titleHi: 'घर के नियम और साझा क्षेत्र',
+    introEn:
+      'A few everyday habits keep Pocket-4 clean, safe and pleasant for everyone. This is a draft guide — the final rules will follow the RWA-approved bye-laws.',
+    introHi:
+      'कुछ रोज़मर्रा की आदतें पॉकेट-4 को सभी के लिए साफ, सुरक्षित और सुखद रखती हैं। यह मसौदा गाइड है — अंतिम नियम आरडब्ल्यूए द्वारा स्वीकृत उपविधियों के अनुसार होंगे।',
+    items: [
+      {
+        en: 'Keep staircases, corridors and landings free of personal items, footwear racks and parked vehicles.',
+        hi: 'सीढ़ियाँ, गलियारे और लैंडिंग व्यक्तिगत सामान, जूते के रैक और खड़े वाहनों से मुक्त रखें।',
+      },
+      {
+        en: 'Use dustbins for household waste and follow the door-to-door collection timing notified by the RWA.',
+        hi: 'घरेलू कचरे के लिए कूड़ेदान का उपयोग करें और आरडब्ल्यूए द्वारा सूचित डोर-टू-डोर संग्रह समय का पालन करें।',
+      },
+      {
+        en: 'Avoid loud music, drilling or renovation work during night hours and quiet hours.',
+        hi: 'रात के समय और शांत घंटों में तेज़ संगीत, ड्रिलिंग या नवीनीकरण का काम न करें।',
+      },
+      {
+        en: 'Park only in allotted areas and never block fire lanes, ramps or building entrances.',
+        hi: 'केवल आवंटित स्थानों पर ही वाहन खड़े करें और फायर लेन, रैंप या इमारत के प्रवेश द्वार न रोकें।',
+      },
+      {
+        en: 'Keep pets leashed in common areas and clean up after them.',
+        hi: 'साझा क्षेत्रों में पालतू जानवरों को पट्टे पर रखें और उनकी सफाई करें।',
+      },
+      {
+        en: 'Do not hang clothes, mats or banners on common railings and front elevations.',
+        hi: 'साझा रेलिंग और सामने की दीवारों पर कपड़े, चटाई या बैनर न टाँगें।',
+      },
+    ],
+  },
+  {
+    id: 'maintenance',
+    icon: 'file-text',
+    titleEn: 'Maintenance & payments',
+    titleHi: 'रखरखाव और भुगतान',
+    introEn:
+      'Maintenance charges fund cleaning, security, lift upkeep, repairs and community facilities. No payment is collected through this website.',
+    introHi:
+      'रखरखाव शुल्क सफाई, सुरक्षा, लिफ्ट रखरखाव, मरम्मत और सामुदायिक सुविधाओं के लिए है। इस वेबसाइट से कोई भुगतान नहीं लिया जाता।',
+    items: [
+      {
+        en: 'Current maintenance rates are approved by the General Body. Ask the RWA office or the Treasurer for the latest amount.',
+        hi: 'वर्तमान रखरखाव दरें महासभा द्वारा स्वीकृत होती हैं। नवीनतम राशि आरडब्ल्यूए कार्यालय या कोषाध्यक्ष से पूछें।',
+      },
+      {
+        en: 'Pay only through the official channel notified by the RWA, and always collect a receipt.',
+        hi: 'केवल आरडब्ल्यूए द्वारा सूचित आधिकारिक माध्यम से भुगतान करें और हमेशा रसीद अवश्य लें।',
+      },
+      {
+        en: 'Online maintenance payment is not enabled on this website. It is a future proposal only and requires RWA approval.',
+        hi: 'इस वेबसाइट पर ऑनलाइन रखरखाव भुगतान उपलब्ध नहीं है। यह केवल भविष्य का प्रस्ताव है और इसके लिए आरडब्ल्यूए मंजूरी ज़रूरी है।',
+      },
+      {
+        en: 'For billing questions or a payment error, contact the Treasurer through the RWA office with your flat number and receipt.',
+        hi: 'बिल संबंधी सवाल या भुगतान त्रुटि के लिए फ्लैट नंबर और रसीद के साथ आरडब्ल्यूए कार्यालय के माध्यम से कोषाध्यक्ष से संपर्क करें।',
+      },
+    ],
+  },
+  {
+    id: 'works',
+    icon: 'building',
+    titleEn: 'Report a civic issue',
+    titleHi: 'नागरिक समस्या की सूचना',
+    introEn:
+      'Waterlogging, a dark street light, a lift fault or uncleared garbage — here is how to get it noticed and followed up.',
+    introHi:
+      'पानी भरना, बंद स्ट्रीट लाइट, लिफ्ट की खराबी या न उठाया गया कचरा — इसे कैसे ध्यान में लाएँ और आगे कैसे बढ़वाएँ।',
+    items: [
+      {
+        en: 'For an emergency — fire, a person trapped in a lift, a live wire — call 112 immediately.',
+        hi: 'आपात स्थिति में — आग, लिफ्ट में फँसा व्यक्ति, खुला तार — तुरंत 112 पर कॉल करें।',
+      },
+      {
+        en: 'For routine issues, inform the RWA office in writing (or on the RWA WhatsApp group, if one is notified) with your block and flat number.',
+        hi: 'सामान्य समस्याओं के लिए अपने ब्लॉक और फ्लैट नंबर के साथ आरडब्ल्यूए कार्यालय को लिखित रूप में (या आरडब्ल्यूए के अधिसूचित व्हाट्सएप समूह पर) सूचित करें।',
+      },
+      {
+        en: 'Online complaint registration with status tracking is planned for a later phase and is not live yet.',
+        hi: 'स्थिति ट्रैकिंग के साथ ऑनलाइन शिकायत पंजीकरण आगामी चरण में प्रस्तावित है और अभी शुरू नहीं हुआ है।',
+      },
+      {
+        en: 'For electricity failures in Delhi, you can also call the power complaint helpline 1912.',
+        hi: 'दिल्ली में बिजली गुल होने पर आप बिजली शिकायत हेल्पलाइन 1912 पर भी कॉल कर सकते हैं।',
+      },
+    ],
+  },
+];
+
+const usefulLinks = [
+  { href: url('notices/'), icon: 'bell', en: 'Notice board', hi: 'सूचना पट्ट', noteEn: 'Latest circulars & updates', noteHi: 'नवीनतम परिपत्र व अपडेट' },
+  { href: url('minutes/'), icon: 'file-text', en: 'Meeting minutes', hi: 'बैठकों के विवरण', noteEn: 'Agendas, minutes & attendance', noteHi: 'एजेंडा, कार्यवृत्त व उपस्थिति' },
+  { href: url('residents/emergency-contacts/'), icon: 'phone', en: 'Emergency contacts', hi: 'आपातकालीन नंबर', noteEn: 'One-tap helplines', noteHi: 'एक टैप में हेल्पलाइन' },
+  { href: url('committee/'), icon: 'users', en: 'Our committee', hi: 'हमारी कार्यकारिणी', noteEn: 'Roles & responsibilities', noteHi: 'भूमिकाएँ व जिम्मेदारियाँ' },
+  { href: url('faq/'), icon: 'message-circle', en: 'FAQs', hi: 'सामान्य प्रश्न', noteEn: 'Quick answers to common questions', noteHi: 'आम सवालों के आसान जवाब' },
+  { href: url('contact/'), icon: 'mail', en: 'Contact the RWA', hi: 'आरडब्ल्यूए से संपर्क', noteEn: 'Office address & contact options', noteHi: 'कार्यालय पता व संपर्क विकल्प' },
+];
+---
+
+<BaseLayout
+  title="Resident guide"
+  description="A quick guide for residents of DDA LIG Flats, Pocket-4, Sector G7/G8, Narela — house rules, maintenance guidance, reporting civic issues and useful links."
+>
+  <PageHero
+    eyebrowEn="Resident guide"
+    eyebrowHi="निवासी गाइड"
+    titleEn="Everything a Pocket-4 resident needs to know."
+    titleHi="पॉकेट-4 के हर निवासी के लिए ज़रूरी जानकारी।"
+    leadEn="From everyday house rules to maintenance and reporting a problem — a practical guide for living in our community. Final rules will follow the RWA-approved bye-laws."
+    leadHi="रोज़मर्रा के घर के नियमों से लेकर रखरखाव और समस्या की सूचना तक — हमारे समुदाय में रहने के लिए एक व्यावहारिक गाइड। अंतिम नियम आरडब्ल्यूए द्वारा स्वीकृत उपविधियों के अनुसार होंगे।"
+    icon="book-open"
+    crumbs={[
+      { en: 'Home', hi: 'मुख्य पृष्ठ', href: url('/') },
+      { en: 'Resident guide', hi: 'निवासी गाइड' },
+    ]}
+  />
+
+  <section class="section guide-section">
+    <div class="container">
+      <div class="callout callout--info guide-draft">
+        <Icon name="info" size={19} />
+        <p>
+          <T
+            en="Draft guide: this page is a preview prepared from the project plan. House rules, timings, rates and procedures are placeholders until approved by the RWA. For anything urgent, contact the RWA office or call 112 in an emergency."
+            hi="मसौदा गाइड: यह पृष्ठ परियोजना योजना के आधार पर तैयार प्रीव्यू है। घर के नियम, समय, दरें और प्रक्रियाएँ आरडब्ल्यूए की स्वीकृति तक स्थानधारक हैं। किसी भी आपात स्थिति में आरडब्ल्यूए कार्यालय से संपर्क करें या 112 पर कॉल करें।"
+          />
+        </p>
+      </div>
+
+      <div class="emergency-quick">
+        <div class="emergency-quick__text">
+          <span class="emergency-quick__icon" aria-hidden="true"><Icon name="phone" size={22} /></span>
+          <div>
+            <h2><T en="In an emergency, call 112 first." hi="आपात स्थिति में पहले 112 पर कॉल करें।" /></h2>
+            <p>
+              <T
+                en="One number for police, fire and ambulance. More helplines and local numbers are on the emergency contacts page."
+                hi="पुलिस, फायर और एम्बुलेंस के लिए एक ही नंबर। अधिक हेल्पलाइन और स्थानीय नंबर आपातकालीन संपर्क पृष्ठ पर हैं।"
+              />
+            </p>
+          </div>
+        </div>
+        <div class="emergency-quick__actions">
+          <a class="btn btn--accent" href="tel:112">
+            <Icon name="phone" size={17} />
+            <T en="Call 112" hi="112 पर कॉल करें" />
+          </a>
+          <a class="btn btn--outline" href={url('residents/emergency-contacts/')}>
+            <T en="All emergency contacts" hi="सभी आपातकालीन नंबर" />
+            <Icon name="arrow-right" size={17} />
+          </a>
+        </div>
+      </div>
+
+      <div class="guide-grid">
+        <div class="guide-main">
+          {
+            guideSections.map((section, index) => (
+              <article class="guide-block" id={section.id}>
+                <div class="guide-block__head">
+                  <span class="guide-block__icon" aria-hidden="true">
+                    <Icon name={section.icon} size={23} />
+                  </span>
+                  <div>
+                    <p class="guide-block__num">
+                      0{index + 1} · <T en="Guide" hi="गाइड" />
+                    </p>
+                    <h2>
+                      <span class="lang-en" lang="en">{section.titleEn}</span>
+                      <span class="lang-hi" lang="hi">{section.titleHi}</span>
+                    </h2>
+                  </div>
+                </div>
+                <p class="guide-block__intro">
+                  <span class="lang-en" lang="en">{section.introEn}</span>
+                  <span class="lang-hi" lang="hi">{section.introHi}</span>
+                </p>
+                <ul class="guide-list">
+                  {section.items.map((item) => (
+                    <li>
+                      <span class="guide-list__tick" aria-hidden="true"><Icon name="check" size={14} strokeWidth={2.5} /></span>
+                      <span>
+                        <span class="lang-en" lang="en">{item.en}</span>
+                        <span class="lang-hi" lang="hi">{item.hi}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))
+          }
+        </div>
+
+        <aside class="guide-side" aria-label="Useful links">
+          <div class="guide-side__card">
+            <h2 class="guide-side__title"><T en="Useful links" hi="उपयोगी लिंक" /></h2>
+            <ul class="guide-links">
+              {
+                usefulLinks.map((link) => (
+                  <li>
+                    <a href={link.href}>
+                      <span class="guide-links__icon" aria-hidden="true"><Icon name={link.icon} size={18} /></span>
+                      <span class="guide-links__text">
+                        <strong>
+                          <span class="lang-en" lang="en">{link.en}</span>
+                          <span class="lang-hi" lang="hi">{link.hi}</span>
+                        </strong>
+                        <small>
+                          <span class="lang-en" lang="en">{link.noteEn}</span>
+                          <span class="lang-hi" lang="hi">{link.noteHi}</span>
+                        </small>
+                      </span>
+                      <Icon name="chevron-right" size={17} />
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="guide-side__office">
+            <span class="guide-side__office-icon" aria-hidden="true"><Icon name="map-pin" size={20} /></span>
+            <h2><T en="RWA office" hi="आरडब्ल्यूए कार्यालय" /></h2>
+            <p>
+              {SITE.address.line1},<br />
+              {SITE.address.line2},<br />
+              {SITE.address.line3}
+            </p>
+            <p class="guide-side__office-note">
+              <T
+                en="Office hours and direct phone will be published once confirmed by the RWA."
+                hi="कार्यालय समय और सीधा फ़ोन नंबर आरडब्ल्यूए की पुष्टि के बाद प्रकाशित किए जाएँगे।"
+              />
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrowEn="Help us improve this guide"
+    eyebrowHi="इस गाइड को बेहतर बनाएँ"
+    titleEn="Something missing or out of date?"
+    titleHi="कुछ छूट गया या पुराना है?"
+    textEn="If a rule, timing or procedure has changed, let the RWA office know so every resident sees the correct information."
+    textHi="यदि कोई नियम, समय या प्रक्रिया बदली है, तो आरडब्ल्यूए कार्यालय को बताएँ ताकि हर निवासी को सही जानकारी दिखे।"
+    primaryHref={url('contact/')}
+    primaryEn="Contact the RWA"
+    primaryHi="आरडब्ल्यूए से संपर्क करें"
+    secondaryHref={url('faq/')}
+    secondaryEn="Read the FAQs"
+    secondaryHi="सामान्य प्रश्न पढ़ें"
+  />
+</BaseLayout>
+
+<style>
+  .guide-section {
+    padding-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .guide-draft {
+    max-width: 64rem;
+  }
+
+  .emergency-quick {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.1rem 2rem;
+    margin-top: 1.5rem;
+    padding: clamp(1.2rem, 2.8vw, 1.75rem);
+    border: 1px solid #efd3aa;
+    border-radius: 24px;
+    background:
+      radial-gradient(24rem 14rem at 100% 0%, rgba(240, 154, 42, 0.22), transparent 70%),
+      linear-gradient(120deg, #fff9f0 0%, #fff0da 100%);
+  }
+
+  .emergency-quick__text {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    flex: 1 1 22rem;
+    min-width: 0;
+  }
+
+  .emergency-quick__icon {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 2.9rem;
+    height: 2.9rem;
+    border-radius: 14px;
+    background: var(--teal-900);
+    color: #ffd08a;
+  }
+
+  .emergency-quick h2 {
+    margin-bottom: 0.3rem;
+    font-size: clamp(1.2rem, 2.1vw, 1.45rem);
+  }
+
+  .emergency-quick p {
+    max-width: 52ch;
+    font-size: 0.92rem;
+    line-height: 1.62;
+    color: var(--ink-soft);
+  }
+
+  .emergency-quick__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .guide-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+    gap: clamp(1.5rem, 3.5vw, 2.75rem);
+    align-items: start;
+    margin-top: clamp(2rem, 4.5vw, 3.25rem);
+  }
+
+  .guide-main {
+    display: grid;
+    gap: 1.15rem;
+    min-width: 0;
+  }
+
+  .guide-block {
+    padding: clamp(1.35rem, 2.8vw, 1.9rem);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: var(--shadow-sm);
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+
+  .guide-block__head {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .guide-block__icon {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 15px;
+    background: var(--teal-50);
+    border: 1px solid #d3e8e5;
+    color: var(--teal-800);
+  }
+
+  .guide-block__num {
+    margin-bottom: 0.1rem;
+    font-size: 0.7rem;
+    font-weight: 760;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+  }
+
+  .guide-block h2 {
+    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+    line-height: 1.3;
+  }
+
+  .guide-block__intro {
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    line-height: 1.68;
+    color: var(--muted);
+  }
+
+  .guide-list {
+    display: grid;
+    gap: 0.6rem;
+    list-style: none;
+    margin: 0;
+  }
+
+  .guide-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.62rem 0.8rem;
+    border-radius: 14px;
+    background: rgba(248, 244, 235, 0.72);
+    font-size: 0.93rem;
+    line-height: 1.62;
+    color: var(--ink-soft);
+  }
+
+  .guide-list__tick {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 1.35rem;
+    height: 1.35rem;
+    margin-top: 0.12rem;
+    border-radius: 50%;
+    background: var(--teal-100);
+    color: var(--teal-700);
+  }
+
+  .guide-side {
+    position: sticky;
+    top: calc(var(--header-h) + 1.25rem);
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .guide-side__card {
+    padding: 1.35rem 1.2rem 1.2rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .guide-side__title {
+    margin-bottom: 0.75rem;
+    padding-inline: 0.35rem;
+    font-size: 1.08rem;
+  }
+
+  .guide-links {
+    display: grid;
+    gap: 0.2rem;
+    list-style: none;
+    margin: 0;
+  }
+
+  .guide-links a {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.62rem 0.45rem;
+    border-radius: 14px;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+  }
+
+  .guide-links a:hover {
+    background: var(--teal-50);
+  }
+
+  .guide-links__icon {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 11px;
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+  }
+
+  .guide-links__text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .guide-links__text strong {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 720;
+    line-height: 1.35;
+    color: var(--teal-900);
+  }
+
+  .guide-links__text small {
+    display: block;
+    margin-top: 0.1rem;
+    font-size: 0.76rem;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  .guide-links a > :global(svg) {
+    flex: none;
+    color: var(--muted);
+  }
+
+  .guide-side__office {
+    padding: 1.4rem 1.3rem;
+    border-radius: 24px;
+    background:
+      radial-gradient(18rem 12rem at 100% 0%, rgba(240, 154, 42, 0.24), transparent 70%),
+      var(--teal-900);
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    line-height: 1.62;
+  }
+
+  .guide-side__office-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    margin-bottom: 0.8rem;
+    border-radius: 12px;
+    background: var(--accent);
+    color: var(--teal-950);
+  }
+
+  .guide-side__office h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.15rem;
+    color: #fff;
+  }
+
+  .guide-side__office-note {
+    margin-top: 0.7rem;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.64);
+  }
+
+  @media (max-width: 960px) {
+    .guide-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .guide-side {
+      position: static;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .emergency-quick__actions {
+      width: 100%;
+    }
+
+    .emergency-quick__actions .btn {
+      flex: 1 1 auto;
+    }
+  }
+</style>

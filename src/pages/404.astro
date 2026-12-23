@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import T from '../components/T.astro';
+import { url } from '../lib/url';
+
+const links = [
+  { href: url('/'), icon: 'home', en: 'Go to the home page', hi: 'मुख्य पृष्ठ पर जाएँ' },
+  { href: url('notices/'), icon: 'bell', en: 'Open the notice board', hi: 'सूचना पट्ट खोलें' },
+  { href: url('search/'), icon: 'search', en: 'Search the website', hi: 'वेबसाइट पर खोजें' },
+  { href: url('residents/emergency-contacts/'), icon: 'phone', en: 'Emergency contacts', hi: 'आपातकालीन नंबर' },
+];
+---
+
+<BaseLayout
+  title="Page not found"
+  description="The page you were looking for could not be found."
+  indexable={false}
+>
+  <section class="section notfound">
+    <div class="container notfound__inner">
+      <div class="notfound__art" aria-hidden="true">
+        <span class="notfound__code">404</span>
+        <span class="notfound__icon"><Icon name="map-pin" size={38} /></span>
+      </div>
+
+      <span class="eyebrow"><T en="Page not found" hi="पृष्ठ नहीं मिला" /></span>
+      <h1>
+        <span class="lang-en" lang="en">This notice seems to have come off the board.</span>
+        <span class="lang-hi" lang="hi">लगता है यह सूचना पट्ट से उतर गई है।</span>
+      </h1>
+      <p class="lead">
+        <span class="lang-en" lang="en">
+          The page you were looking for may have been moved, renamed or never existed. Let's get you
+          back to something useful.
+        </span>
+        <span class="lang-hi" lang="hi">
+          आप जो पृष्ठ खोज रहे थे वह स्थानांतरित, नाम बदला हुआ या कभी रहा ही नहीं हो सकता है। आइए, आपको
+          फिर से काम की जानकारी तक पहुँचाते हैं।
+        </span>
+      </p>
+
+      <ul class="notfound__links">
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href}>
+                <span class="notfound__link-icon" aria-hidden="true"><Icon name={link.icon} size={19} /></span>
+                <span>
+                  <span class="lang-en" lang="en">{link.en}</span>
+                  <span class="lang-hi" lang="hi">{link.hi}</span>
+                </span>
+                <Icon name="arrow-right" size={17} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="notfound__emergency">
+        <Icon name="phone" size={17} />
+        <span>
+          <T en="In an emergency, call" hi="आपात स्थिति में कॉल करें" />
+          <a href="tel:112">112</a>
+        </span>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    padding-block: clamp(3rem, 9vw, 7rem);
+    background:
+      radial-gradient(40rem 26rem at 85% 10%, rgba(240, 154, 42, 0.16), transparent 64%),
+      radial-gradient(34rem 24rem at 5% 95%, rgba(22, 106, 115, 0.12), transparent 68%),
+      var(--cream);
+  }
+
+  .notfound__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 46rem;
+    text-align: center;
+  }
+
+  .notfound__art {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    margin-bottom: 1.85rem;
+  }
+
+  .notfound__code {
+    font-size: clamp(5.5rem, 18vw, 10rem);
+    font-weight: 850;
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+    color: var(--teal-900);
+    opacity: 0.1;
+    user-select: none;
+  }
+
+  .notfound__icon {
+    position: absolute;
+    display: inline-grid;
+    place-items: center;
+    width: 5.25rem;
+    height: 5.25rem;
+    border-radius: 26px;
+    background: var(--teal-800);
+    color: #ffd08a;
+    box-shadow: 0 24px 44px -22px rgba(10, 48, 56, 0.9);
+    transform: rotate(-6deg);
+  }
+
+  .notfound h1 {
+    margin-top: 0.85rem;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.1;
+  }
+
+  .notfound .lead {
+    margin-top: 1.1rem;
+    max-width: 46ch;
+  }
+
+  .notfound__links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    width: 100%;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+  }
+
+  .notfound__links a {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    height: 100%;
+    padding: 0.8rem 0.9rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    font-size: 0.92rem;
+    font-weight: 680;
+    line-height: 1.4;
+    color: var(--teal-900);
+    text-decoration: none;
+    box-shadow: var(--shadow-sm);
+    transition:
+      transform 0.2s var(--ease),
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .notfound__links a:hover {
+    transform: translateY(-2px);
+    border-color: var(--teal-600);
+    box-shadow: var(--shadow-md);
+  }
+
+  .notfound__link-icon {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 11px;
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+  }
+
+  .notfound__links a > span:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .notfound__links a > :global(svg) {
+    flex: none;
+    color: var(--muted);
+  }
+
+  .notfound__emergency {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.85rem;
+    padding: 0.6rem 1.05rem;
+    border-radius: var(--radius-pill);
+    background: var(--accent-soft);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #5d360c;
+  }
+
+  .notfound__emergency a {
+    font-weight: 800;
+    color: var(--teal-900);
+  }
+
+  @media (max-width: 620px) {
+    .notfound__links {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

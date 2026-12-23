@@ -1,0 +1,608 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import T from '../components/T.astro';
+import {
+  GALLERY_CATEGORIES,
+  galleryItems,
+  type GalleryCategory,
+} from '../data/gallery';
+import { url } from '../lib/url';
+
+const categoryOrder: Array<'all' | GalleryCategory> = ['all', 'events', 'meetings', 'works'];
+const counts: Record<string, number> = { all: galleryItems.length };
+for (const key of ['events', 'meetings', 'works'] as GalleryCategory[]) {
+  counts[key] = galleryItems.filter((item) => item.category === key).length;
+}
+
+const filters = categoryOrder.map((key) => ({
+  key,
+  en: key === 'all' ? 'All illustrations' : GALLERY_CATEGORIES[key].en,
+  hi: key === 'all' ? 'सभी चित्र' : GALLERY_CATEGORIES[key].hi,
+  count: counts[key] ?? 0,
+}));
+
+const clientItems = galleryItems.map((item) => ({
+  id: item.id,
+  src: url(item.src),
+  category: item.category,
+  categoryEn: GALLERY_CATEGORIES[item.category].en,
+  categoryHi: GALLERY_CATEGORIES[item.category].hi,
+  captionEn: item.captionEn,
+  captionHi: item.captionHi,
+  altEn: item.altEn,
+  altHi: item.altHi,
+}));
+---
+
+<BaseLayout
+  title="Gallery"
+  description="Illustrated preview of community life in Pocket-4, Narela — festivals, meetings and neighbourhood works. Placeholder illustrations will be replaced with real photographs after RWA approval and resident consent."
+>
+  <PageHero
+    eyebrowEn="Community gallery"
+    eyebrowHi="समुदाय गैलरी"
+    titleEn="Moments from life in Pocket-4."
+    titleHi="पॉकेट-4 के जीवन की झलकियाँ।"
+    leadEn="Festivals on the park lawns, general body meetings and neighbourhood improvements — a visual record of our community. The images here are illustrated placeholders for now."
+    leadHi="पार्क के लॉन में त्योहार, महासभा की बैठकें और मोहल्ले के सुधार — हमारे समुदाय का दृश्य अभिलेख। फ़िलहाल ये सभी चित्र उदाहरण हेतु बनाए गए हैं।"
+    icon="image"
+    crumbs={[
+      { en: 'Home', hi: 'मुख्य पृष्ठ', href: url('/') },
+      { en: 'Gallery', hi: 'गैलरी' },
+    ]}
+  />
+
+  <section class="section gallery-section">
+    <div class="container">
+      <div class="callout callout--info gallery-note">
+        <Icon name="info" size={19} />
+        <p>
+          <T
+            en="Illustrated placeholders: these are original drawings, not photographs of real events or residents. Real photos of RWA events and works will replace them only after RWA approval and the consent of any identifiable people."
+            hi="चित्रित उदाहरण: ये मूल चित्र हैं, किसी वास्तविक कार्यक्रम या निवासी की तस्वीरें नहीं। आरडब्ल्यूए की मंजूरी और पहचान योग्य व्यक्तियों की सहमति के बाद ही इन्हें वास्तविक तस्वीरों से बदला जाएगा।"
+          />
+        </p>
+      </div>
+
+      <div class="gallery-root" data-gallery>
+        <div class="gallery-bar">
+          <div class="filter-chips" role="group" aria-label="Filter gallery by category">
+            {
+              filters.map((filter) => (
+                <button
+                  type="button"
+                  class="filter-chip"
+                  data-gallery-filter={filter.key}
+                  aria-pressed={filter.key === 'all' ? 'true' : 'false'}
+                >
+                  <span class="lang-en" lang="en">{filter.en}</span>
+                  <span class="lang-hi" lang="hi">{filter.hi}</span>
+                  <span class="filter-chip__count">{filter.count}</span>
+                </button>
+              ))
+            }
+          </div>
+          <p class="filter-status gallery-status" data-gallery-status role="status" aria-live="polite">
+            Showing {galleryItems.length} illustrations
+          </p>
+        </div>
+
+        <ul class="gallery-grid">
+          {
+            galleryItems.map((item, index) => (
+              <li
+                class="gallery-card"
+                data-gallery-card
+                data-gallery-id={item.id}
+                data-category={item.category}
+              >
+                <button
+                  type="button"
+                  class="gallery-card__media"
+                  data-gallery-open
+                  aria-label={`Open larger view: ${item.captionEn}`}
+                >
+                  <img
+                    src={url(item.src)}
+                    alt={item.altEn}
+                    width="800"
+                    height="600"
+                    loading={index < 2 ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                  <span class="gallery-card__zoom" aria-hidden="true">
+                    <Icon name="search" size={18} />
+                  </span>
+                  <span class="gallery-card__sample badge badge--light">
+                    <T en="Illustration" hi="चित्र" />
+                  </span>
+                </button>
+                <div class="gallery-card__body">
+                  <span class="badge badge--neutral">
+                    <Icon
+                      name={item.category === 'events' ? 'megaphone' : item.category === 'meetings' ? 'users' : 'building'}
+                      size={13}
+                    />
+                    <span class="lang-en" lang="en">{GALLERY_CATEGORIES[item.category].en}</span>
+                    <span class="lang-hi" lang="hi">{GALLERY_CATEGORIES[item.category].hi}</span>
+                  </span>
+                  <h2 class="gallery-card__caption">
+                    <span class="lang-en" lang="en">{item.captionEn}</span>
+                    <span class="lang-hi" lang="hi">{item.captionHi}</span>
+                  </h2>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="empty-state" data-gallery-empty hidden>
+          <span class="icon-tile icon-tile--accent icon-tile--lg" aria-hidden="true">
+            <Icon name="image" size={28} />
+          </span>
+          <h2><T en="Nothing in this category yet" hi="इस श्रेणी में अभी कुछ नहीं है" /></h2>
+          <p>
+            <T
+              en="Photos for this category will be added after the next RWA event or works update."
+              hi="अगले आरडब्ल्यूए कार्यक्रम या कार्य अपडेट के बाद इस श्रेणी की तस्वीरें जोड़ी जाएँगी।"
+            />
+          </p>
+          <button type="button" class="btn btn--outline" data-gallery-clear>
+            <T en="Show all illustrations" hi="सभी चित्र दिखाएँ" />
+          </button>
+        </div>
+
+        <script
+          type="application/json"
+          is:inline
+          data-gallery-data
+          set:html={JSON.stringify(clientItems)}
+        />
+      </div>
+
+      <div class="gallery-contribute">
+        <div class="gallery-contribute__icon" aria-hidden="true"><Icon name="image" size={24} /></div>
+        <div class="gallery-contribute__text">
+          <h2><T en="Have a photo from an RWA event or work?" hi="आरडब्ल्यूए कार्यक्रम या कार्य की तस्वीर है?" /></h2>
+          <p>
+            <T
+              en="Share clear, well-lit photos with the RWA office. Photos showing identifiable residents — especially children — are published only with consent. Please avoid sharing personal documents or number plates."
+              hi="साफ और अच्छी रोशनी वाली तस्वीरें आरडब्ल्यूए कार्यालय के साथ साझा करें। पहचान योग्य निवासियों — विशेषकर बच्चों — की तस्वीरें केवल सहमति से प्रकाशित होती हैं। कृपया व्यक्तिगत दस्तावेज़ या वाहन नंबर की तस्वीरें साझा न करें।"
+            />
+          </p>
+        </div>
+        <a class="btn btn--primary" href={url('contact/')}>
+          <T en="Contact the RWA" hi="आरडब्ल्यूए से संपर्क करें" />
+          <Icon name="arrow-right" size={17} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrowEn="Explore the community"
+    eyebrowHi="समुदाय को जानें"
+    titleEn="See what the RWA has been working on."
+    titleHi="देखें आरडब्ल्यूए किन कामों पर काम कर रही है।"
+    textEn="Meeting minutes and notices give you the full picture — decisions, works updates and the people behind them."
+    textHi="बैठकों के विवरण और सूचनाएँ पूरी तस्वीर देते हैं — निर्णय, कार्यों के अपडेट और उनके पीछे के लोग।"
+    primaryHref={url('minutes/')}
+    primaryEn="Browse meeting minutes"
+    primaryHi="बैठकों के विवरण देखें"
+    secondaryHref={url('notices/')}
+    secondaryEn="Open the notice board"
+    secondaryHi="सूचना पट्ट देखें"
+  />
+
+  <!-- Accessible lightbox -->
+  <dialog class="lightbox" data-gallery-dialog aria-label="Gallery lightbox">
+    <div class="lightbox__inner">
+      <button type="button" class="lightbox__close" data-lightbox-close aria-label="Close larger view">
+        <Icon name="x" size={22} />
+      </button>
+      <figure class="lightbox__figure">
+        <img class="lightbox__img" data-lightbox-img src={url(galleryItems[0].src)} alt="" width="800" height="600" />
+        <figcaption class="lightbox__caption">
+          <span class="badge badge--light lightbox__badge" data-lightbox-badge></span>
+          <span class="lightbox__text" data-lightbox-caption></span>
+        </figcaption>
+      </figure>
+      <div class="lightbox__controls">
+        <button type="button" class="lightbox__nav" data-lightbox-prev aria-label="Previous illustration">
+          <Icon name="chevron-right" size={20} class="lightbox__icon-flip" />
+          <span class="lang-en" lang="en">Previous</span>
+          <span class="lang-hi" lang="hi">पिछला</span>
+        </button>
+        <span class="lightbox__counter" data-lightbox-counter aria-live="polite"></span>
+        <button type="button" class="lightbox__nav" data-lightbox-next aria-label="Next illustration">
+          <span class="lang-en" lang="en">Next</span>
+          <span class="lang-hi" lang="hi">अगला</span>
+          <Icon name="chevron-right" size={20} />
+        </button>
+      </div>
+    </div>
+  </dialog>
+</BaseLayout>
+
+<script>
+  import { initGallery } from '../scripts/gallery';
+  initGallery();
+</script>
+
+<style>
+  .gallery-section {
+    padding-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .gallery-note {
+    max-width: 64rem;
+  }
+
+  .gallery-root {
+    margin-top: 1.75rem;
+  }
+
+  .gallery-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.52rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--paper);
+    color: var(--ink-soft);
+    font-size: 0.86rem;
+    font-weight: 650;
+    line-height: 1.3;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .filter-chip:hover {
+    border-color: var(--teal-600);
+    color: var(--teal-900);
+    background: var(--teal-50);
+  }
+
+  .filter-chip[aria-pressed='true'] {
+    background: var(--teal-800);
+    border-color: var(--teal-800);
+    color: #fff;
+  }
+
+  .filter-chip__count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.4rem;
+    height: 1.4rem;
+    padding-inline: 0.3rem;
+    border-radius: var(--radius-pill);
+    background: rgba(13, 60, 70, 0.08);
+    font-size: 0.7rem;
+    font-weight: 760;
+    line-height: 1;
+    color: inherit;
+  }
+
+  .filter-chip[aria-pressed='true'] .filter-chip__count {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .gallery-status {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.9rem, 2vw, 1.35rem);
+    list-style: none;
+    margin: 0;
+  }
+
+  .gallery-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition:
+      transform 0.25s var(--ease),
+      box-shadow 0.25s var(--ease),
+      border-color 0.25s ease;
+  }
+
+  .gallery-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-md);
+  }
+
+  .gallery-card__media {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    padding: 0;
+    border: 0;
+    background: var(--teal-50);
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+
+  .gallery-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s var(--ease);
+  }
+
+  .gallery-card:hover .gallery-card__media img {
+    transform: scale(1.04);
+  }
+
+  .gallery-card__media:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: -5px;
+  }
+
+  .gallery-card__zoom {
+    position: absolute;
+    right: 0.8rem;
+    bottom: 0.8rem;
+    display: inline-grid;
+    place-items: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 50%;
+    background: rgba(255, 253, 249, 0.94);
+    color: var(--teal-900);
+    box-shadow: var(--shadow-sm);
+    opacity: 0;
+    transform: translateY(4px);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s var(--ease);
+  }
+
+  .gallery-card:hover .gallery-card__zoom,
+  .gallery-card__media:focus-visible .gallery-card__zoom {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .gallery-card__sample {
+    position: absolute;
+    top: 0.8rem;
+    left: 0.8rem;
+    backdrop-filter: blur(6px);
+  }
+
+  .gallery-card__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 1.1rem 1.15rem 1.25rem;
+  }
+
+  .gallery-card__caption {
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: -0.005em;
+    color: var(--teal-900);
+  }
+
+  .gallery-contribute {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.35rem;
+    margin-top: clamp(2.25rem, 5vw, 3.5rem);
+    padding: clamp(1.25rem, 3vw, 1.85rem);
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    background: var(--paper);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .gallery-contribute__icon {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 3.1rem;
+    height: 3.1rem;
+    border-radius: 15px;
+    background: var(--teal-800);
+    color: #ffd08a;
+  }
+
+  .gallery-contribute__text {
+    flex: 1 1 20rem;
+    min-width: 0;
+  }
+
+  .gallery-contribute__text h2 {
+    margin-bottom: 0.3rem;
+    font-size: 1.2rem;
+  }
+
+  .gallery-contribute__text p {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  /* Lightbox */
+  .lightbox {
+    width: min(64rem, calc(100vw - 1.5rem));
+    max-width: none;
+    max-height: calc(100dvh - 1.5rem);
+    padding: 0;
+    border: 0;
+    border-radius: 26px;
+    background: var(--teal-950);
+    color: #fff;
+    box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.75);
+    overflow: hidden;
+  }
+
+  .lightbox::backdrop {
+    background: rgba(6, 26, 31, 0.78);
+    backdrop-filter: blur(4px);
+  }
+
+  .lightbox__inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 1.5rem);
+  }
+
+  .lightbox__close {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    z-index: 2;
+    display: inline-grid;
+    place-items: center;
+    width: 2.7rem;
+    height: 2.7rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    background: rgba(10, 48, 56, 0.78);
+    color: #fff;
+    backdrop-filter: blur(6px);
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s var(--ease);
+  }
+
+  .lightbox__close:hover {
+    background: var(--accent);
+    color: var(--teal-950);
+    transform: rotate(90deg);
+  }
+
+  .lightbox__figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .lightbox__img {
+    display: block;
+    width: 100%;
+    max-height: min(62dvh, 34rem);
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background: #08252c;
+  }
+
+  .lightbox__caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    padding: 0.95rem 1.25rem 0.4rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .lightbox__controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1.1rem 1.05rem;
+  }
+
+  .lightbox__nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.6rem;
+    padding: 0.45rem 0.95rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    font-size: 0.86rem;
+    font-weight: 680;
+    line-height: 1.2;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .lightbox__nav:hover:not([disabled]) {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--teal-950);
+  }
+
+  .lightbox__nav[disabled] {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .lightbox__icon-flip {
+    transform: rotate(180deg);
+  }
+
+  .lightbox__counter {
+    font-size: 0.8rem;
+    font-weight: 650;
+    color: rgba(255, 255, 255, 0.68);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 980px) {
+    .gallery-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .gallery-contribute .btn {
+      width: 100%;
+    }
+
+    .lightbox__caption {
+      padding-inline: 1rem;
+    }
+  }
+</style>

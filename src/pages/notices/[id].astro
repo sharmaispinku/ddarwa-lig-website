@@ -1,0 +1,500 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import T from '../../components/T.astro';
+import NoticeCard from '../../components/NoticeCard.astro';
+import { NOTICE_CATEGORIES, sortNotices } from '../../data/notices';
+import { SITE } from '../../data/site';
+import { formatDate, isoDate } from '../../lib/format';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const notices = await getCollection('notices');
+  return notices.map((notice) => ({
+    params: { id: notice.id },
+    props: { notice },
+  }));
+}
+
+const { notice } = Astro.props as { notice: CollectionEntry<'notices'> };
+const { Content } = await render(notice);
+const { data } = notice;
+
+const category = NOTICE_CATEGORIES[data.category];
+const pdfHref = data.pdf ? url(data.pdf) : null;
+const allNotices = sortNotices(await getCollection('notices'));
+const related = allNotices.filter((item) => item.id !== notice.id).slice(0, 3);
+
+const site = Astro.site ?? new URL('https://example.invalid');
+const pageUrl = new URL(Astro.url.pathname, site).href;
+const homeUrl = new URL(url('/'), site).href;
+const noticesUrl = new URL(url('notices/'), site).href;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: 'Notices', item: noticesUrl },
+      { '@type': 'ListItem', position: 3, name: data.title, item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: data.title,
+    description: data.summary,
+    datePublished: isoDate(data.date),
+    dateModified: isoDate(data.date),
+    inLanguage: 'en-IN',
+    mainEntityOfPage: pageUrl,
+    articleSection: category.en,
+    publisher: {
+      '@type': 'Organization',
+      name: SITE.legalName,
+      url: homeUrl,
+    },
+  },
+];
+---
+
+<BaseLayout title={data.title} description={data.summary} type="article" jsonLd={jsonLd}>
+  <section class="notice-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li>
+            <a href={url('/')}><T en="Home" hi="मुख्य पृष्ठ" /></a>
+          </li>
+          <li>
+            <a href={url('notices/')}><T en="Notices" hi="सूचनाएँ" /></a>
+          </li>
+          <li>
+            <span class="notice-crumbs__current" aria-current="page">
+              <span class="lang-en" lang="en">{data.title}</span>
+              <span class="lang-hi" lang="hi">{data.titleHi ?? data.title}</span>
+            </span>
+          </li>
+        </ol>
+      </nav>
+
+      <div class="notice-hero__badges">
+        <span class:list={['badge', `badge--${data.category}`]}>
+          <Icon name={category.icon} size={13} />
+          <span class="lang-en" lang="en">{category.en}</span>
+          <span class="lang-hi" lang="hi">{category.hi}</span>
+        </span>
+        {
+          data.pinned && (
+            <span class="notice-hero__pin">
+              <Icon name="map-pin" size={14} />
+              <T en="Pinned notice" hi="पिन की गई सूचना" />
+            </span>
+          )
+        }
+        {data.sample && <span class="badge badge--sample"><T en="Sample content" hi="नमूना सामग्री" /></span>}
+      </div>
+
+      <h1 class="notice-hero__title">
+        <span class="lang-en" lang="en" data-pagefind-meta="title">{data.title}</span>
+        <span class="lang-hi" lang="hi" data-pagefind-meta="title_hi">{data.titleHi ?? data.title}</span>
+      </h1>
+
+      <div class="notice-hero__meta">
+        <span>
+          <Icon name="calendar" size={16} />
+          <time datetime={isoDate(data.date)}>
+            <span class="lang-en" lang="en">{formatDate(data.date, 'en')}</span>
+            <span class="lang-hi" lang="hi">{formatDate(data.date, 'hi')}</span>
+          </time>
+        </span>
+        <span>
+          <Icon name="megaphone" size={16} />
+          <T en="Issued by RWA Office" hi="आरडब्ल्यूए कार्यालय द्वारा जारी" />
+        </span>
+        <span>
+          <Icon name="map-pin" size={16} />
+          <T en="Pocket-4, Sector G7/G8, Narela" hi="पॉकेट-4, सेक्टर जी7/जी8, नरेला" />
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section notice-body">
+    <div class="container">
+      <div class="grid grid--sidebar">
+        <article class="notice-article">
+          {
+            data.sample && (
+              <div class="callout notice-article__sample">
+                <Icon name="info" size={19} />
+                <p>
+                  <T
+                    en="This is sample content prepared for the website preview. It is not an official RWA notice and will be replaced with approved content before launch."
+                    hi="यह वेबसाइट प्रीव्यू के लिए तैयार नमूना सामग्री है। यह आधिकारिक आरडब्ल्यूए सूचना नहीं है और लॉन्च से पहले स्वीकृत सामग्री से बदल दी जाएगी।"
+                  />
+                </p>
+              </div>
+            )
+          }
+
+          <div class="prose notice-prose">
+            <Content />
+          </div>
+
+          <div class="notice-article__foot">
+            <a class="link-arrow" href={url('notices/')}>
+              <T en="Back to all notices" hi="सभी सूचनाएँ देखें" />
+              <Icon name="arrow-right" size={17} />
+            </a>
+            {
+              pdfHref && (
+                <a class="btn btn--outline btn--sm" href={pdfHref} download>
+                  <Icon name="download" size={16} />
+                  <T en="Download PDF copy" hi="पीडीएफ प्रति डाउनलोड करें" />
+                </a>
+              )
+            }
+          </div>
+        </article>
+
+        <aside class="notice-sidebar" aria-label="Notice summary">
+          <div class="card card--pad notice-side">
+            <h2 class="notice-side__title"><T en="At a glance" hi="एक नज़र में" /></h2>
+            <dl class="notice-facts">
+              <div>
+                <dt><T en="Category" hi="श्रेणी" /></dt>
+                <dd>
+                  <span class:list={['badge', `badge--${data.category}`]}>
+                    <Icon name={category.icon} size={13} />
+                    <span class="lang-en" lang="en">{category.en}</span>
+                    <span class="lang-hi" lang="hi">{category.hi}</span>
+                  </span>
+                </dd>
+              </div>
+              <div>
+                <dt><T en="Published" hi="प्रकाशन तिथि" /></dt>
+                <dd>
+                  <time datetime={isoDate(data.date)}>
+                    <span class="lang-en" lang="en">{formatDate(data.date, 'en')}</span>
+                    <span class="lang-hi" lang="hi">{formatDate(data.date, 'hi')}</span>
+                  </time>
+                </dd>
+              </div>
+              <div>
+                <dt><T en="Status" hi="स्थिति" /></dt>
+                <dd>
+                  {
+                    data.sample ? (
+                      <span class="badge badge--sample"><T en="Sample — not official" hi="नमूना — आधिकारिक नहीं" /></span>
+                    ) : (
+                      <span class="badge badge--success"><T en="Official RWA notice" hi="आधिकारिक आरडब्ल्यूए सूचना" /></span>
+                    )
+                  }
+                </dd>
+              </div>
+            </dl>
+
+            {
+              pdfHref && (
+                <a class="btn btn--primary notice-side__pdf" href={pdfHref} download>
+                  <Icon name="download" size={17} />
+                  <T en="Download PDF" hi="पीडीएफ डाउनलोड करें" />
+                </a>
+              )
+            }
+            <a class="link-arrow notice-side__all" href={url('notices/')}>
+              <T en="View all notices" hi="सभी सूचनाएँ देखें" />
+              <Icon name="arrow-right" size={16} />
+            </a>
+          </div>
+
+          <div class="notice-help">
+            <span class="notice-help__icon" aria-hidden="true"><Icon name="phone" size={20} /></span>
+            <h2><T en="Need help?" hi="मदद चाहिए?" /></h2>
+            <p>
+              <T
+                en="For urgent danger to life or property, call the national emergency number immediately."
+                hi="जान या संपत्ति पर तत्काल खतरे की स्थिति में तुरंत राष्ट्रीय आपातकालीन नंबर पर कॉल करें।"
+              />
+            </p>
+            <a class="notice-help__call" href="tel:112">
+              <Icon name="phone" size={17} />
+              <span><T en="Call 112" hi="112 पर कॉल करें" /></span>
+            </a>
+            <a class="notice-help__link" href={url('residents/emergency-contacts/')}>
+              <T en="All emergency contacts" hi="सभी आपातकालीन नंबर" />
+              <Icon name="arrow-right" size={15} />
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper related-section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <span class="eyebrow"><T en="More from the notice board" hi="सूचना पट्ट से और" /></span>
+          <h2><T en="Related notices" hi="अन्य सूचनाएँ" /></h2>
+        </div>
+        <a class="btn btn--outline" href={url('notices/')}>
+          <T en="View all notices" hi="सभी सूचनाएँ देखें" />
+          <Icon name="arrow-right" size={17} />
+        </a>
+      </div>
+      <div class="grid grid--3">
+        {related.map((item) => <NoticeCard notice={item} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notice-hero {
+    padding-block: clamp(1.5rem, 3.2vw, 2.5rem) clamp(2rem, 4.5vw, 3.25rem);
+    background:
+      radial-gradient(36rem 20rem at 94% 6%, rgba(240, 154, 42, 0.15), transparent 65%),
+      radial-gradient(28rem 18rem at 2% 100%, rgba(22, 106, 115, 0.1), transparent 70%),
+      var(--cream);
+    border-bottom: 1px solid rgba(13, 60, 70, 0.07);
+  }
+
+  .notice-hero .breadcrumbs {
+    margin-bottom: 1.35rem;
+  }
+
+  .notice-crumbs__current {
+    display: inline-block;
+    max-width: 34ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: bottom;
+  }
+
+  .notice-hero__badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .notice-hero__pin {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent-strong);
+  }
+
+  .notice-hero__title {
+    max-width: 22ch;
+    font-size: clamp(2rem, 4.4vw, 3.2rem);
+    line-height: 1.15;
+  }
+
+  .notice-hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem 1.4rem;
+    margin-top: 1.2rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .notice-hero__meta > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .notice-hero__meta :global(svg) {
+    color: var(--teal-600);
+  }
+
+  .notice-body {
+    padding-top: clamp(2rem, 4vw, 3.25rem);
+  }
+
+  .notice-article {
+    min-width: 0;
+  }
+
+  .notice-article__sample {
+    margin-bottom: 1.75rem;
+    max-width: 68ch;
+  }
+
+  .notice-prose {
+    max-width: 68ch;
+  }
+
+  .notice-article__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem 1rem;
+    margin-top: 2.25rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .notice-sidebar {
+    position: sticky;
+    top: calc(var(--header-h) + 1.25rem);
+    display: grid;
+    gap: 1rem;
+  }
+
+  .notice-side__title {
+    margin-bottom: 0.85rem;
+    font-size: 1.15rem;
+  }
+
+  .notice-facts {
+    display: grid;
+    gap: 0;
+    margin: 0 0 1.2rem;
+  }
+
+  .notice-facts > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 0.75rem;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid rgba(13, 60, 70, 0.08);
+  }
+
+  .notice-facts > div:first-child {
+    padding-top: 0;
+  }
+
+  .notice-facts dt {
+    font-size: 0.78rem;
+    font-weight: 650;
+    color: var(--muted);
+  }
+
+  .notice-facts dd {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 650;
+    color: var(--teal-900);
+    text-align: right;
+  }
+
+  .notice-side__pdf {
+    width: 100%;
+    margin-bottom: 0.8rem;
+  }
+
+  .notice-side__all {
+    font-size: 0.88rem;
+  }
+
+  .notice-help {
+    padding: 1.35rem;
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(16rem 10rem at 100% 0%, rgba(240, 154, 42, 0.24), transparent 70%),
+      var(--teal-900);
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .notice-help__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    margin-bottom: 0.8rem;
+    border-radius: 12px;
+    background: var(--accent);
+    color: var(--teal-950);
+  }
+
+  .notice-help h2 {
+    margin-bottom: 0.45rem;
+    font-size: 1.2rem;
+    color: #fff;
+  }
+
+  .notice-help p {
+    font-size: 0.88rem;
+    line-height: 1.62;
+    color: rgba(255, 255, 255, 0.76);
+  }
+
+  .notice-help__call {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    margin-top: 1rem;
+    min-height: 2.8rem;
+    padding: 0.55rem 1rem;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: var(--teal-950);
+    font-size: 0.93rem;
+    font-weight: 760;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+  }
+
+  .notice-help__call:hover {
+    background: var(--accent-hover);
+  }
+
+  .notice-help__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.8rem;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #ffd08a;
+    text-decoration: none;
+  }
+
+  .notice-help__link:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+
+  .related-section {
+    padding-block: clamp(2.75rem, 6vw, 4.5rem);
+  }
+
+  @media (max-width: 960px) {
+    .notice-sidebar {
+      position: static;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .notice-crumbs__current {
+      max-width: 18ch;
+    }
+
+    .notice-sidebar {
+      grid-template-columns: 1fr;
+    }
+
+    .notice-hero__title {
+      font-size: clamp(1.85rem, 8.2vw, 2.4rem);
+    }
+  }
+</style>
